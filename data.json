@@ -1,15 +1,11 @@
 {
  "garden_name": "สวนแก่งกะอิ",
- "updated_at": "2026-11-30T22:03+07:00",
- "temp": 24.7,
+ "updated_at": "2026-11-30T23:03+07:00",
+ "temp": 24.4,
  "humidity": 99.0,
- "rain": 40,
- "rain_day": 93,
- "rain_models": {
-  "ecmwf_ifs025": 65,
-  "gfs_seamless": 16,
-  "icon_seamless": 38
- },
+ "rain": null,
+ "rain_day": null,
+ "rain_models": {},
  "vpd": 0.03,
  "vpd_status": "low",
  "vpd_text": "ต่ำกว่าช่วงเหมาะสม (อากาศชื้นมาก)",
@@ -23,11 +19,11 @@
  "rain_threshold": 75,
  "rain_gauge": {
   "source": "rainfall",
-  "daily": 43.4,
-  "rate": 0.0,
+  "daily": 47.0,
+  "rate": 3.0,
   "hour_mm": 0.0
  },
- "hour_prob": 40,
+ "hour_prob": null,
  "plots": [
   {
    "name": "แก่งกะอิ",
@@ -39,20 +35,16 @@
   }
  ],
  "state": {
-  "hour": "2026-11-30T22",
-  "daily_start": 43.4,
-  "prob": 40,
-  "models": {
-   "ecmwf_ifs025": 65,
-   "gfs_seamless": 16,
-   "icon_seamless": 38
-  },
-  "mm_fc": 0.1,
-  "alerted": false,
+  "hour": "2026-11-30T23",
+  "daily_start": 47.0,
+  "prob": null,
+  "models": {},
+  "mm_fc": null,
+  "alerted": true,
   "last_note": {
-   "time": "2026-11-30T19:43+07:00",
-   "kind": "match",
-   "text": "ตรงกับโมเดล: บอกโอกาสฝน 58% (คาดฝน ~0.1 มม.)"
+   "time": "2026-11-30T23:03+07:00",
+   "kind": "info",
+   "text": "ไม่มีพยากรณ์ชั่วโมงนี้เทียบ"
   },
   "last_false_alarm": "2026-11-19T15:46+07:00"
  },

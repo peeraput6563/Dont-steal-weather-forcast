@@ -1,15 +1,11 @@
 {
  "garden_name": "สวนแก่งกะอิ",
- "updated_at": "2026-11-30T19:43+07:00",
- "temp": 24.8,
+ "updated_at": "2026-11-30T21:03+07:00",
+ "temp": 24.7,
  "humidity": 99.0,
- "rain": 58,
- "rain_day": 93,
- "rain_models": {
-  "ecmwf_ifs025": 96,
-  "gfs_seamless": 26,
-  "icon_seamless": 53
- },
+ "rain": null,
+ "rain_day": null,
+ "rain_models": {},
  "vpd": 0.03,
  "vpd_status": "low",
  "vpd_text": "ต่ำกว่าช่วงเหมาะสม (อากาศชื้นมาก)",
@@ -23,11 +19,11 @@
  "rain_threshold": 75,
  "rain_gauge": {
   "source": "rainfall",
-  "daily": 40.9,
-  "rate": 1.8,
+  "daily": 43.2,
+  "rate": 0.0,
   "hour_mm": 0.0
  },
- "hour_prob": 58,
+ "hour_prob": null,
  "plots": [
   {
    "name": "แก่งกะอิ",
@@ -39,16 +35,12 @@
   }
  ],
  "state": {
-  "hour": "2026-11-30T19",
-  "daily_start": 40.9,
-  "prob": 58,
-  "models": {
-   "ecmwf_ifs025": 96,
-   "gfs_seamless": 26,
-   "icon_seamless": 53
-  },
-  "mm_fc": 0.1,
-  "alerted": true,
+  "hour": "2026-11-30T21",
+  "daily_start": 43.2,
+  "prob": null,
+  "models": {},
+  "mm_fc": null,
+  "alerted": false,
   "last_note": {
    "time": "2026-11-30T19:43+07:00",
    "kind": "match",

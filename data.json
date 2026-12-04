@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนแก่งกะอิ",
- "updated_at": "2026-12-05T02:38+07:00",
+ "updated_at": "2026-12-05T03:26+07:00",
  "temp": 23.6,
  "humidity": 99.0,
  "rain": 22,
@@ -39,7 +39,7 @@
   }
  ],
  "state": {
-  "hour": "2026-12-05T02",
+  "hour": "2026-12-05T03",
   "daily_start": 0.0,
   "prob": 0,
   "models": {

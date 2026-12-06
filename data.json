@@ -1,16 +1,16 @@
 {
  "garden_name": "สวนแก่งกะอิ",
- "updated_at": "2026-12-06T12:33+07:00",
- "temp": 34.3,
- "humidity": 63.0,
- "rain": 36,
- "rain_day": 37,
+ "updated_at": "2026-12-06T13:25+07:00",
+ "temp": 34.1,
+ "humidity": 65.0,
+ "rain": 40,
+ "rain_day": 41,
  "rain_models": {
   "ecmwf_ifs025": 90,
-  "gfs_seamless": 19,
+  "gfs_seamless": 30,
   "icon_seamless": 0
  },
- "vpd": 2.0,
+ "vpd": 1.87,
  "vpd_status": "high",
  "vpd_text": "สูงกว่าช่วงเหมาะสม (อากาศแห้ง พืชคายน้ำมาก)",
  "vpd_stage": "ใบเพสลาด",
@@ -27,7 +27,7 @@
   "rate": 0.0,
   "hour_mm": 0.0
  },
- "hour_prob": 11,
+ "hour_prob": 16,
  "plots": [
   {
    "name": "แก่งกะอิ",
@@ -39,11 +39,11 @@
   }
  ],
  "state": {
-  "hour": "2026-12-06T12",
+  "hour": "2026-12-06T13",
   "daily_start": 0.0,
-  "prob": 11,
+  "prob": 16,
   "models": {
-   "ecmwf_ifs025": 32,
+   "ecmwf_ifs025": 49,
    "gfs_seamless": 0,
    "icon_seamless": 0
   },

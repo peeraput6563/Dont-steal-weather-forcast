@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-10T05:30+07:00",
+ "updated_at": "2026-12-10T06:36+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,7 +9,7 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 24.5,
+   "temp": 24.6,
    "humidity": 99.0,
    "th_source": "outdoor",
    "rain_gauge": {
@@ -18,14 +18,14 @@
     "rate": 0.0,
     "hour_mm": 0.0
    },
-   "rain": 78,
-   "rain_day": 78,
+   "rain": 74,
+   "rain_day": 74,
    "rain_models": {
-    "ecmwf_ifs025": 96,
+    "ecmwf_ifs025": 86,
     "gfs_seamless": 94,
     "icon_seamless": 43
    },
-   "hour_prob": 14,
+   "hour_prob": 10,
    "vpd": 0.03,
    "vpd_status": "low",
    "vpd_text": "ต่ำกว่าช่วงเหมาะสม (อากาศชื้นมาก)",
@@ -42,7 +42,7 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 18.9,
+   "temp": 18.8,
    "humidity": 97.0,
    "th_source": "outdoor",
    "rain_gauge": {
@@ -51,10 +51,10 @@
     "rate": 0.0,
     "hour_mm": 0.0
    },
-   "rain": 6,
-   "rain_day": 6,
+   "rain": 5,
+   "rain_day": 5,
    "rain_models": {
-    "ecmwf_ifs025": 18,
+    "ecmwf_ifs025": 14,
     "gfs_seamless": 0,
     "icon_seamless": 0
    },
@@ -114,13 +114,13 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-10T05",
+   "hour": "2026-12-10T06",
    "daily_start": 0.0,
-   "prob": 14,
+   "prob": 10,
    "models": {
-    "ecmwf_ifs025": 18,
+    "ecmwf_ifs025": 12,
     "gfs_seamless": 0,
-    "icon_seamless": 25
+    "icon_seamless": 18
    },
    "mm_fc": 0.2,
    "alerted": false,
@@ -132,7 +132,7 @@
    "last_false_alarm": "2026-12-04T17:28+07:00"
   },
   "kamphaengphet": {
-   "hour": "2026-12-10T05",
+   "hour": "2026-12-10T06",
    "daily_start": 0.0,
    "prob": 0,
    "models": {
@@ -172,41 +172,41 @@
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1796855424",
+      "time": "1796859324",
       "unit": "%",
       "value": "57"
      },
      "ad": {
-      "time": "1796855424",
+      "time": "1796859324",
       "unit": "",
-      "value": "267"
+      "value": "268"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1796855424",
+      "time": "1796859324",
       "unit": "%",
       "value": "22"
      },
      "ad": {
-      "time": "1796855424",
+      "time": "1796859324",
       "unit": "",
       "value": "511"
      },
      "temperature": {
-      "time": "1796855424",
+      "time": "1796859324",
       "unit": "℃",
-      "value": "24.9"
+      "value": "24.7"
      },
      "ec": {
-      "time": "1796855424",
+      "time": "1796859324",
       "unit": "μS/cm",
       "value": "20"
      },
      "ec_ad": {
-      "time": "1796855424",
+      "time": "1796859324",
       "unit": "",
-      "value": "404"
+      "value": "403"
      }
     }
    }

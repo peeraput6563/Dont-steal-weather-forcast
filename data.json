@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-09T15:49+07:00",
+ "updated_at": "2026-12-09T17:29+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 32.6,
-   "humidity": 69.0,
+   "temp": 29.5,
+   "humidity": 85.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -18,17 +18,17 @@
     "rate": 0.0,
     "hour_mm": 0.0
    },
-   "rain": 36,
+   "rain": 30,
    "rain_day": 46,
    "rain_models": {
-    "ecmwf_ifs025": 67,
-    "gfs_seamless": 39,
-    "icon_seamless": 3
+    "ecmwf_ifs025": 51,
+    "gfs_seamless": 38,
+    "icon_seamless": 0
    },
    "hour_prob": 30,
-   "vpd": 1.52,
-   "vpd_status": "high",
-   "vpd_text": "สูงกว่าช่วงเหมาะสม (อากาศแห้ง พืชคายน้ำมาก)",
+   "vpd": 0.62,
+   "vpd_status": "low",
+   "vpd_text": "ต่ำกว่าช่วงเหมาะสม (อากาศชื้นมาก)",
    "vpd_stage": "ใบเพสลาด",
    "vpd_range": [
     1.0,
@@ -42,8 +42,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 33.8,
-   "humidity": 46.0,
+   "temp": 26.8,
+   "humidity": 66.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -59,15 +59,22 @@
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 2.84,
-   "vpd_status": "high",
-   "vpd_text": "สูงกว่าช่วงเหมาะสม (อากาศแห้ง พืชคายน้ำมาก)",
+   "vpd": 1.2,
+   "vpd_status": "ok",
+   "vpd_text": "อยู่ในช่วงเหมาะสม",
    "vpd_stage": "ใบเพสลาด",
    "vpd_range": [
     1.0,
     1.5
    ],
-   "vpd_match": []
+   "vpd_match": [
+    "แตกใบอ่อน",
+    "ใบเพสลาด",
+    "ออกดอก",
+    "ติดผลเล็ก",
+    "ขยายผล",
+    "ก่อนเก็บเกี่ยว"
+   ]
   }
  ],
  "plots": [
@@ -92,7 +99,7 @@
   {
    "name": "กำแพงเพชร แปลงหลัง",
    "site": "kamphaengphet",
-   "soil": 55.0,
+   "soil": null,
    "sensors": [
     {
      "channel": 1,
@@ -100,7 +107,7 @@
     },
     {
      "channel": 2,
-     "moisture": 55.0
+     "moisture": null
     }
    ],
    "ec": null,
@@ -108,21 +115,21 @@
    "soil_temp": null,
    "water_below": 50,
    "skip_above": 65,
-   "status": "ok",
-   "text": "ยังไม่ต้องรดน้ำ"
+   "status": "unknown",
+   "text": "ไม่มีข้อมูลดิน"
   }
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-09T15",
+   "hour": "2026-12-09T17",
    "daily_start": 0.0,
    "prob": 30,
    "models": {
-    "ecmwf_ifs025": 58,
-    "gfs_seamless": 30,
-    "icon_seamless": 3
+    "ecmwf_ifs025": 51,
+    "gfs_seamless": 38,
+    "icon_seamless": 0
    },
-   "mm_fc": 0.1,
+   "mm_fc": 0.0,
    "alerted": false,
    "last_note": {
     "time": "2026-12-04T17:28+07:00",
@@ -132,7 +139,7 @@
    "last_false_alarm": "2026-12-04T17:28+07:00"
   },
   "kamphaengphet": {
-   "hour": "2026-12-09T15",
+   "hour": "2026-12-09T17",
    "daily_start": 0.0,
    "prob": 0,
    "models": {
@@ -164,53 +171,42 @@
     "outdoor",
     "pressure",
     "rainfall",
-    "soil_ch2",
     "soil_moisture_ec_ch1",
     "solar_and_uvi",
     "wind"
    ],
    "soil": {
-    "soil_ch2": {
-     "soilmoisture": {
-      "time": "1796799487",
-      "unit": "%",
-      "value": "55"
-     },
-     "ad": {
-      "time": "1796799487",
-      "unit": "",
-      "value": "261"
-     }
-    },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1796806145",
+      "time": "1796812104",
       "unit": "%",
-      "value": "23"
+      "value": "22"
      },
      "ad": {
-      "time": "1796806145",
+      "time": "1796812104",
       "unit": "",
-      "value": "526"
+      "value": "511"
      },
      "temperature": {
-      "time": "1796806145",
+      "time": "1796812104",
       "unit": "℃",
-      "value": "30.5"
+      "value": "29.3"
      },
      "ec": {
-      "time": "1796806145",
+      "time": "1796812104",
       "unit": "μS/cm",
       "value": "30"
      },
      "ec_ad": {
-      "time": "1796806145",
+      "time": "1796812104",
       "unit": "",
-      "value": "409"
+      "value": "408"
      }
     }
    }
   }
  },
- "sent_slots": []
+ "sent_slots": [
+  "2026-12-09-17"
+ ]
 }

@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-09T17:29+07:00",
+ "updated_at": "2026-12-09T19:02+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 29.5,
-   "humidity": 85.0,
+   "temp": 26.1,
+   "humidity": 96.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -18,15 +18,15 @@
     "rate": 0.0,
     "hour_mm": 0.0
    },
-   "rain": 30,
-   "rain_day": 46,
+   "rain": 13,
+   "rain_day": 49,
    "rain_models": {
-    "ecmwf_ifs025": 51,
-    "gfs_seamless": 38,
+    "ecmwf_ifs025": 4,
+    "gfs_seamless": 35,
     "icon_seamless": 0
    },
-   "hour_prob": 30,
-   "vpd": 0.62,
+   "hour_prob": 13,
+   "vpd": 0.14,
    "vpd_status": "low",
    "vpd_text": "ต่ำกว่าช่วงเหมาะสม (อากาศชื้นมาก)",
    "vpd_stage": "ใบเพสลาด",
@@ -42,8 +42,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 26.8,
-   "humidity": 66.0,
+   "temp": 22.8,
+   "humidity": 79.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -59,22 +59,15 @@
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 1.2,
-   "vpd_status": "ok",
-   "vpd_text": "อยู่ในช่วงเหมาะสม",
+   "vpd": 0.58,
+   "vpd_status": "low",
+   "vpd_text": "ต่ำกว่าช่วงเหมาะสม (อากาศชื้นมาก)",
    "vpd_stage": "ใบเพสลาด",
    "vpd_range": [
     1.0,
     1.5
    ],
-   "vpd_match": [
-    "แตกใบอ่อน",
-    "ใบเพสลาด",
-    "ออกดอก",
-    "ติดผลเล็ก",
-    "ขยายผล",
-    "ก่อนเก็บเกี่ยว"
-   ]
+   "vpd_match": []
   }
  ],
  "plots": [
@@ -99,7 +92,7 @@
   {
    "name": "กำแพงเพชร แปลงหลัง",
    "site": "kamphaengphet",
-   "soil": null,
+   "soil": 58.0,
    "sensors": [
     {
      "channel": 1,
@@ -107,7 +100,7 @@
     },
     {
      "channel": 2,
-     "moisture": null
+     "moisture": 58.0
     }
    ],
    "ec": null,
@@ -115,18 +108,18 @@
    "soil_temp": null,
    "water_below": 50,
    "skip_above": 65,
-   "status": "unknown",
-   "text": "ไม่มีข้อมูลดิน"
+   "status": "ok",
+   "text": "ยังไม่ต้องรดน้ำ"
   }
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-09T17",
+   "hour": "2026-12-09T19",
    "daily_start": 0.0,
-   "prob": 30,
+   "prob": 13,
    "models": {
-    "ecmwf_ifs025": 51,
-    "gfs_seamless": 38,
+    "ecmwf_ifs025": 4,
+    "gfs_seamless": 35,
     "icon_seamless": 0
    },
    "mm_fc": 0.0,
@@ -139,7 +132,7 @@
    "last_false_alarm": "2026-12-04T17:28+07:00"
   },
   "kamphaengphet": {
-   "hour": "2026-12-09T17",
+   "hour": "2026-12-09T19",
    "daily_start": 0.0,
    "prob": 0,
    "models": {
@@ -171,36 +164,49 @@
     "outdoor",
     "pressure",
     "rainfall",
+    "soil_ch2",
     "soil_moisture_ec_ch1",
     "solar_and_uvi",
     "wind"
    ],
    "soil": {
+    "soil_ch2": {
+     "soilmoisture": {
+      "time": "1796813484",
+      "unit": "%",
+      "value": "58"
+     },
+     "ad": {
+      "time": "1796813484",
+      "unit": "",
+      "value": "271"
+     }
+    },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1796812104",
+      "time": "1796817684",
       "unit": "%",
       "value": "22"
      },
      "ad": {
-      "time": "1796812104",
+      "time": "1796817684",
       "unit": "",
       "value": "511"
      },
      "temperature": {
-      "time": "1796812104",
+      "time": "1796817684",
       "unit": "℃",
-      "value": "29.3"
+      "value": "28.2"
      },
      "ec": {
-      "time": "1796812104",
+      "time": "1796817684",
       "unit": "μS/cm",
-      "value": "30"
+      "value": "20"
      },
      "ec_ad": {
-      "time": "1796812104",
+      "time": "1796817684",
       "unit": "",
-      "value": "408"
+      "value": "406"
      }
     }
    }

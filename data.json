@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-09T15:01+07:00",
+ "updated_at": "2026-12-09T15:49+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 33.1,
-   "humidity": 70.0,
+   "temp": 32.6,
+   "humidity": 69.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -42,8 +42,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 34.4,
-   "humidity": 45.0,
+   "temp": 33.8,
+   "humidity": 46.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -59,7 +59,7 @@
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 2.99,
+   "vpd": 2.84,
    "vpd_status": "high",
    "vpd_text": "สูงกว่าช่วงเหมาะสม (อากาศแห้ง พืชคายน้ำมาก)",
    "vpd_stage": "ใบเพสลาด",
@@ -184,29 +184,29 @@
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1796803267",
+      "time": "1796806145",
       "unit": "%",
       "value": "23"
      },
      "ad": {
-      "time": "1796803267",
+      "time": "1796806145",
       "unit": "",
       "value": "526"
      },
      "temperature": {
-      "time": "1796803267",
+      "time": "1796806145",
       "unit": "℃",
       "value": "30.5"
      },
      "ec": {
-      "time": "1796803267",
+      "time": "1796806145",
       "unit": "μS/cm",
       "value": "30"
      },
      "ec_ad": {
-      "time": "1796803267",
+      "time": "1796806145",
       "unit": "",
-      "value": "410"
+      "value": "409"
      }
     }
    }

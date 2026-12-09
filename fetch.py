@@ -16,6 +16,13 @@ def env(name):
     return os.environ.get(name, "").strip()
 
 
+def num(x):
+    try:
+        return float(x)
+    except Exception:
+        return None
+
+
 def send_line(text):
     r = requests.post(
         "https://api.line.me/v2/bot/message/push",
@@ -42,22 +49,44 @@ try:
 except Exception:
     history = []
 
-# ---------- 1) อ่านค่าจาก Ecowitt ----------
-soil = {}
-temp = None
-humidity = None
-th_source = None
-rain_gauge = None  # ค่าฝนที่วัดได้จริงในแปลง (ถ้ามีเซ็นเซอร์ฝน)
-try:
-    channels = [f"soil_ch{p['channel']}" for p in cfg["plots"]]
+SITES = cfg.get("sites") or [
+    {
+        "id": "main",
+        "name": cfg.get("garden_name", "สวน"),
+        "latitude": cfg["latitude"],
+        "longitude": cfg["longitude"],
+        "mac_secret": "ECOWITT_MAC",
+    }
+]
+MODELS = cfg.get("models", ["ecmwf_ifs025", "gfs_seamless", "icon_seamless", "jma_seamless"])
+STAGES = cfg.get("vpd_stages", {})
+RAIN_MIN = cfg.get("rain_min_mm", 0.2)   # ต่ำกว่านี้ถือว่า "ไม่มีฝน"
+LOW_PROB = cfg.get("low_prob", 30)       # โมเดลบอกต่ำกว่านี้ถือว่า "บอกว่าไม่ตก"
+VPD_TEXT = {
+    "ok": "อยู่ในช่วงเหมาะสม",
+    "low": "ต่ำกว่าช่วงเหมาะสม (อากาศชื้นมาก)",
+    "high": "สูงกว่าช่วงเหมาะสม (อากาศแห้ง พืชคายน้ำมาก)",
+}
+
+old_states = old.get("state") or {}
+if "hour" in old_states:  # ข้อมูลรุ่นเก่า (มีที่ตั้งเดียว)
+    old_states = {SITES[0]["id"]: old_states}
+
+rain_alerts = []
+new_states = {}
+debug = {}
+
+
+# ---------- Ecowitt ----------
+def ecowitt_request(mac, call_back):
     r = requests.get(
         "https://api.ecowitt.net/api/v3/device/real_time",
         params={
             "application_key": env("ECOWITT_APP_KEY"),
             "api_key": env("ECOWITT_API_KEY"),
-            "mac": env("ECOWITT_MAC"),
-            "call_back": ",".join(["outdoor", "indoor", "rainfall", "rainfall_piezo"] + channels),
-            "temp_unitid": 1,      # องศาเซลเซียส
+            "mac": mac,
+            "call_back": call_back,
+            "temp_unitid": 1,       # องศาเซลเซียส
             "rainfall_unitid": 12,  # มิลลิเมตร
         },
         timeout=30,
@@ -65,118 +94,262 @@ try:
     j = r.json()
     if j.get("code") != 0:
         raise RuntimeError(j.get("msg"))
-    d = j["data"]
+    return j["data"]
 
-    def val(*path):
-        x = d
-        for k in path:
-            if not isinstance(x, dict) or k not in x:
-                return None
-            x = x[k]
-        try:
-            return float(x)
-        except Exception:
+
+def read_ecowitt(site, channels):
+    mac = env(site["mac_secret"])
+    if not mac:
+        raise RuntimeError(f"ไม่พบ Secret {site['mac_secret']}")
+    try:
+        return ecowitt_request(mac, "all")
+    except Exception as e:
+        print("Ecowitt call_back=all failed, falling back:", e)
+    cats = ["outdoor", "indoor", "rainfall", "rainfall_piezo"] + [f"soil_ch{c}" for c in channels]
+    return ecowitt_request(mac, ",".join(cats))
+
+
+def val(d, *path):
+    x = d
+    for k in path:
+        if not isinstance(x, dict) or k not in x:
             return None
+        x = x[k]
+    return num(x)
 
-    for p in cfg["plots"]:
-        soil[p["channel"]] = val(f"soil_ch{p['channel']}", "soilmoisture", "value")
 
-    # ใช้อุณหภูมิ+ความชื้นจากจุดเดียวกัน (นอกบ้านก่อน ถ้าไม่มีใช้ในตัว gateway)
-    temp = val("outdoor", "temperature", "value")
-    humidity = val("outdoor", "humidity", "value")
-    th_source = "outdoor"
-    if temp is None or humidity is None:
-        temp = val("indoor", "temperature", "value")
-        humidity = val("indoor", "humidity", "value")
-        th_source = "indoor"
+def read_soil(d, ch):
+    """อ่านเซ็นเซอร์ดิน 1 ช่อง: ความชื้น และ (ถ้ามี) EC / อุณหภูมิดิน"""
+    out = {"channel": ch, "moisture": None, "ec": None, "temp": None}
+    node = d.get(f"soil_ch{ch}")
+    if not isinstance(node, dict):
+        return out
 
-    for key in ("rainfall", "rainfall_piezo"):
-        dv = val(key, "daily", "value")
-        if dv is not None:
-            rain_gauge = {
-                "source": key,
-                "daily": dv,
-                "rate": val(key, "rain_rate", "value") or 0.0,
+    def pick(pred):
+        for k, v in node.items():
+            if not pred(k.lower()):
+                continue
+            x = v.get("value") if isinstance(v, dict) else v
+            n = num(x)
+            if n is not None:
+                return n, (v.get("unit") if isinstance(v, dict) else None)
+        return None, None
+
+    out["moisture"], _ = pick(lambda k: k in ("soilmoisture", "moisture") or "moist" in k)
+    ec, unit = pick(lambda k: k in ("ec", "soil_ec", "soilec") or "conduct" in k or k.endswith("_ec") or k.startswith("ec"))
+    if ec is not None and unit and unit.lower().startswith("ms"):
+        ec *= 1000  # mS/cm -> µS/cm
+    out["ec"] = ec
+    out["temp"], _ = pick(lambda k: "temp" in k)
+    return out
+
+
+# ---------- พยากรณ์ Open-Meteo (หลายโมเดล เฉลี่ยกัน) ----------
+def read_forecast(site):
+    res = {"rain": None, "rain_day": None, "rain_models": {}, "hour_prob": None, "hour_probs": {}, "hour_mm_fc": None}
+    try:
+        r = requests.get(
+            "https://api.open-meteo.com/v1/forecast",
+            params={
+                "latitude": site["latitude"],
+                "longitude": site["longitude"],
+                "hourly": "precipitation_probability,precipitation",
+                "models": ",".join(MODELS),
+                "timezone": "Asia/Bangkok",
+                "forecast_days": 1,
+            },
+            timeout=30,
+        )
+        w = r.json()
+        times = w["hourly"]["time"]
+        start = now.strftime("%Y-%m-%dT%H:00")
+        cur = times.index(start) if start in times else None
+        day_vals, mm_vals = {}, []
+        for m in MODELS:
+            series = w["hourly"].get(f"precipitation_probability_{m}")
+            if not series:
+                continue
+            valid = [(t, p) for t, p in zip(times, series) if p is not None]
+            left = [p for t, p in valid if t >= start]
+            if valid:
+                day_vals[m] = max(p for t, p in valid)
+            if left:
+                res["rain_models"][m] = max(left)
+            if cur is not None and series[cur] is not None:
+                res["hour_probs"][m] = series[cur]
+            mm_series = w["hourly"].get(f"precipitation_{m}")
+            if mm_series and cur is not None and mm_series[cur] is not None:
+                mm_vals.append(mm_series[cur])
+        if res["rain_models"]:
+            res["rain"] = round(sum(res["rain_models"].values()) / len(res["rain_models"]))
+        if day_vals:
+            res["rain_day"] = round(sum(day_vals.values()) / len(day_vals))
+        if res["hour_probs"]:
+            res["hour_prob"] = round(sum(res["hour_probs"].values()) / len(res["hour_probs"]))
+        if mm_vals:
+            res["hour_mm_fc"] = round(sum(mm_vals) / len(mm_vals), 1)
+        print(site["id"], "models used:", res["rain_models"])
+    except Exception as e:
+        print(site["id"], "Open-Meteo error:", e)
+    return res
+
+
+# ---------- เทียบฝนจริงกับที่โมเดลบอก (ต่อที่ตั้ง) ----------
+def compare_rain(site, gauge, fc):
+    state = dict(old_states.get(site["id"]) or {})
+    hour_mm = None
+    if gauge:
+        daily = gauge["daily"]
+
+        def since(start_daily):
+            if start_daily is None:
+                return None
+            return round(daily - start_daily, 1) if daily >= start_daily else round(daily, 1)
+
+        if state.get("hour") != hour_key:  # เริ่มชั่วโมงใหม่: สรุปชั่วโมงที่แล้ว
+            if state.get("hour") == prev_hour_key and state.get("daily_start") is not None:
+                actual = since(state["daily_start"])
+                history.append(
+                    {
+                        "site": site["id"],
+                        "hour": state["hour"],
+                        "prob": state.get("prob"),
+                        "models": state.get("models"),
+                        "mm_fc": state.get("mm_fc"),
+                        "mm": actual,
+                    }
+                )
+                p0 = state.get("prob")
+                if p0 is not None and p0 >= cfg["rain_threshold"] and actual < RAIN_MIN:
+                    last = state.get("last_false_alarm")
+                    if not last or (now - datetime.fromisoformat(last)).total_seconds() > 3 * 3600:
+                        hh = int(state["hour"][-2:])
+                        msg = (
+                            f"☀️ {site['name']}: โมเดลบอกฝน {p0:.0f}% ช่วง {hh:02d}:00-{(hh + 1) % 24:02d}:00 "
+                            f"แต่ในแปลงไม่พบฝน (วัดได้ {actual:.1f} มม.)"
+                        )
+                        rain_alerts.append(msg)
+                        state["last_false_alarm"] = now.isoformat(timespec="minutes")
+                        state["last_note"] = {"time": now.isoformat(timespec="minutes"), "kind": "false_alarm", "text": msg}
+            state.update(
+                {
+                    "hour": hour_key,
+                    "daily_start": daily,
+                    "prob": fc["hour_prob"],
+                    "models": fc["hour_probs"],
+                    "mm_fc": fc["hour_mm_fc"],
+                    "alerted": False,
+                }
+            )
+
+        hour_mm = since(state.get("daily_start"))
+        raining = gauge["rate"] > 0 or (hour_mm is not None and hour_mm >= RAIN_MIN)
+        if raining and not state.get("alerted"):
+            p_fc, fc_mm = state.get("prob"), state.get("mm_fc")
+            head = f"🌧 {site['name']}: ฝนตกในแปลง ชั่วโมงนี้ {hour_mm or 0:.1f} มม. (วันนี้ {daily:.1f} มม.)"
+            if p_fc is None:
+                kind, tag = "info", "ไม่มีพยากรณ์ชั่วโมงนี้เทียบ"
+            elif p_fc < LOW_PROB:
+                kind, tag = "miss", f"⚠️ โมเดลพลาด: บอกโอกาสฝนชั่วโมงนี้แค่ {p_fc:.0f}%"
+            else:
+                kind, tag = "match", f"✅ ตรงกับโมเดล: บอกโอกาสฝน {p_fc:.0f}%"
+            if fc_mm is not None:
+                tag += f" (คาดฝน ~{fc_mm:.1f} มม.)"
+            rain_alerts.append(head + "\n" + tag)
+            state["alerted"] = True
+            state["last_note"] = {
+                "time": now.isoformat(timespec="minutes"),
+                "kind": kind,
+                "text": site["name"] + ": " + tag.replace("⚠️ ", "").replace("✅ ", ""),
             }
-            break
-except Exception as e:
-    print("Ecowitt error:", e)
+    new_states[site["id"]] = state
+    return hour_mm
 
-# ---------- 2) พยากรณ์ฝนจาก Open-Meteo (หลายโมเดล เฉลี่ยกัน) ----------
-MODELS = cfg.get("models", ["ecmwf_ifs025", "gfs_seamless", "icon_seamless", "jma_seamless"])
-rain = None         # ค่าเฉลี่ยโอกาสฝนที่เหลือของวันนี้
-rain_day = None     # ค่าเฉลี่ยโอกาสฝนสูงสุดทั้งวัน
-rain_models = {}    # ค่าของแต่ละโมเดล (โอกาสฝนสูงสุดที่เหลือของวัน)
-hour_prob = None    # โอกาสฝนเฉลี่ยของชั่วโมงนี้
-hour_probs = {}     # โอกาสฝนชั่วโมงนี้แยกตามโมเดล
-hour_mm_fc = None   # ปริมาณฝนที่โมเดลคาดชั่วโมงนี้ (มม. เฉลี่ย)
-try:
-    r = requests.get(
-        "https://api.open-meteo.com/v1/forecast",
-        params={
-            "latitude": cfg["latitude"],
-            "longitude": cfg["longitude"],
-            "hourly": "precipitation_probability,precipitation",
-            "models": ",".join(MODELS),
-            "timezone": "Asia/Bangkok",
-            "forecast_days": 1,
-        },
-        timeout=30,
+
+# ---------- ประมวลผลแต่ละที่ตั้ง ----------
+def plot_channels(p):
+    return p.get("channels") or [p["channel"]]
+
+
+def plot_site(p):
+    return p.get("site") or SITES[0]["id"]
+
+
+site_data = {}
+soil_by_site = {}
+for site in SITES:
+    channels = sorted({c for p in cfg["plots"] if plot_site(p) == site["id"] for c in plot_channels(p)})
+    S = {
+        "id": site["id"],
+        "name": site["name"],
+        "latitude": site["latitude"],
+        "longitude": site["longitude"],
+        "error": None,
+        "temp": None,
+        "humidity": None,
+        "th_source": None,
+        "rain_gauge": None,
+    }
+    soils = {}
+    gauge = None
+    try:
+        d = read_ecowitt(site, channels)
+        for c in channels:
+            soils[c] = read_soil(d, c)
+        S["temp"] = val(d, "outdoor", "temperature", "value")
+        S["humidity"] = val(d, "outdoor", "humidity", "value")
+        S["th_source"] = "outdoor"
+        if S["temp"] is None or S["humidity"] is None:  # ไม่มีเซ็นเซอร์นอกบ้าน ใช้ในตัว gateway
+            S["temp"] = val(d, "indoor", "temperature", "value")
+            S["humidity"] = val(d, "indoor", "humidity", "value")
+            S["th_source"] = "indoor"
+        for key in ("rainfall", "rainfall_piezo"):
+            dv = val(d, key, "daily", "value")
+            if dv is not None:
+                gauge = {"source": key, "daily": dv, "rate": val(d, key, "rain_rate", "value") or 0.0}
+                break
+        # เก็บข้อมูลดิบฝั่งดินไว้ตรวจสอบชื่อช่อง (ไม่มีรหัสลับ)
+        debug[site["id"]] = {
+            "keys": sorted(d.keys()),
+            "soil": {k: v for k, v in d.items() if "soil" in k.lower()},
+        }
+    except Exception as e:
+        S["error"] = str(e)[:120]
+        print(site["id"], "Ecowitt error:", e)
+
+    fc = read_forecast(site)
+    S.update({k: fc[k] for k in ("rain", "rain_day", "rain_models", "hour_prob")})
+
+    # VPD
+    stage = site.get("stage") or cfg.get("current_stage")
+    vpd = None
+    if S["temp"] is not None and S["humidity"] is not None:
+        svp = 0.6108 * math.exp(17.27 * S["temp"] / (S["temp"] + 237.3))  # kPa
+        vpd = round(svp * (1 - S["humidity"] / 100), 2)
+    vpd_range = STAGES.get(stage)
+    vpd_status = None
+    if vpd is not None and vpd_range:
+        vpd_status = "low" if vpd < vpd_range[0] else "high" if vpd > vpd_range[1] else "ok"
+    S.update(
+        {
+            "vpd": vpd,
+            "vpd_status": vpd_status,
+            "vpd_text": VPD_TEXT.get(vpd_status),
+            "vpd_stage": stage,
+            "vpd_range": vpd_range,
+            "vpd_match": [n for n, (lo, hi) in STAGES.items() if vpd is not None and lo <= vpd <= hi],
+        }
     )
-    w = r.json()
-    times = w["hourly"]["time"]
-    start = now.strftime("%Y-%m-%dT%H:00")
-    cur = times.index(start) if start in times else None
-    day_vals = {}
-    mm_vals = []
-    for m in MODELS:
-        series = w["hourly"].get(f"precipitation_probability_{m}")
-        if not series:
-            continue
-        valid = [(t, p) for t, p in zip(times, series) if p is not None]
-        left = [p for t, p in valid if t >= start]
-        if valid:
-            day_vals[m] = max(p for t, p in valid)
-        if left:
-            rain_models[m] = max(left)
-        if cur is not None and series[cur] is not None:
-            hour_probs[m] = series[cur]
-        mm_series = w["hourly"].get(f"precipitation_{m}")
-        if mm_series and cur is not None and mm_series[cur] is not None:
-            mm_vals.append(mm_series[cur])
-    if rain_models:
-        rain = round(sum(rain_models.values()) / len(rain_models))
-    if day_vals:
-        rain_day = round(sum(day_vals.values()) / len(day_vals))
-    if hour_probs:
-        hour_prob = round(sum(hour_probs.values()) / len(hour_probs))
-    if mm_vals:
-        hour_mm_fc = round(sum(mm_vals) / len(mm_vals), 1)
-    print("models used:", rain_models)
-except Exception as e:
-    print("Open-Meteo error:", e)
 
-# ---------- VPD ----------
-STAGES = cfg.get("vpd_stages", {})
-STAGE = cfg.get("current_stage")
-vpd = None
-if temp is not None and humidity is not None:
-    svp = 0.6108 * math.exp(17.27 * temp / (temp + 237.3))  # kPa
-    vpd = round(svp * (1 - humidity / 100), 2)
-vpd_match = [n for n, (lo, hi) in STAGES.items() if vpd is not None and lo <= vpd <= hi]
-vpd_range = STAGES.get(STAGE)
-vpd_status = None
-if vpd is not None and vpd_range:
-    vpd_status = "low" if vpd < vpd_range[0] else "high" if vpd > vpd_range[1] else "ok"
-VPD_TEXT = {
-    "ok": "อยู่ในช่วงเหมาะสม",
-    "low": "ต่ำกว่าช่วงเหมาะสม (อากาศชื้นมาก)",
-    "high": "สูงกว่าช่วงเหมาะสม (อากาศแห้ง พืชคายน้ำมาก)",
-}
+    hour_mm = compare_rain(site, gauge, fc)
+    if gauge:
+        S["rain_gauge"] = {**gauge, "hour_mm": hour_mm}
+    site_data[site["id"]] = S
+    soil_by_site[site["id"]] = soils
 
 
-# ---------- 3) ตัดสินใจรดน้ำ ----------
-def decide(s, p):
+# ---------- ตัดสินใจรดน้ำ ----------
+def decide(s, p, rain):
     rainy = rain is not None and rain >= cfg["rain_threshold"]
     if s is None:
         return "unknown", "ไม่มีข้อมูลดิน"
@@ -193,12 +366,28 @@ def decide(s, p):
 
 plots = []
 for p in cfg["plots"]:
-    s = soil.get(p["channel"])
-    status, text = decide(s, p)
+    sid = plot_site(p)
+    sensors = [soil_by_site[sid].get(c) or {"channel": c, "moisture": None, "ec": None, "temp": None} for c in plot_channels(p)]
+    vals = [s["moisture"] for s in sensors if s["moisture"] is not None]
+    mode = p.get("moisture_mode", "average")
+    if not vals:
+        soil = None
+    elif mode == "min":  # แห้งตัวไหนก็ถือว่าแห้ง
+        soil = min(vals)
+    else:
+        soil = round(sum(vals) / len(vals), 1)
+    ec = next((s["ec"] for s in sensors if s["ec"] is not None), None)
+    soil_temp = next((s["temp"] for s in sensors if s["temp"] is not None), None)
+    status, text = decide(soil, p, site_data[sid]["rain"])
     plots.append(
         {
             "name": p["name"],
-            "soil": s,
+            "site": sid,
+            "soil": soil,
+            "sensors": [{"channel": s["channel"], "moisture": s["moisture"]} for s in sensors],
+            "ec": ec,
+            "ec_unit": "µS/cm",
+            "soil_temp": soil_temp,
             "water_below": p["water_below"],
             "skip_above": p["skip_above"],
             "status": status,
@@ -206,140 +395,78 @@ for p in cfg["plots"]:
         }
     )
 
-# ---------- 4) เทียบฝนจริงในแปลง กับที่โมเดลบอก ----------
-RAIN_MIN = cfg.get("rain_min_mm", 0.2)   # ต่ำกว่านี้ถือว่า "ไม่มีฝน"
-LOW_PROB = cfg.get("low_prob", 30)       # โมเดลบอกต่ำกว่านี้ถือว่า "บอกว่าไม่ตก"
-state = old.get("state") or {}
-rain_alerts = []
-hour_mm = None
-
-if rain_gauge:
-    daily = rain_gauge["daily"]
-
-    def since(start_daily):
-        if start_daily is None:
-            return None
-        return round(daily - start_daily, 1) if daily >= start_daily else round(daily, 1)
-
-    # เริ่มชั่วโมงใหม่: สรุปชั่วโมงที่แล้ว
-    if state.get("hour") != hour_key:
-        if state.get("hour") == prev_hour_key and state.get("daily_start") is not None:
-            actual = since(state["daily_start"])
-            history.append(
-                {
-                    "hour": state["hour"],
-                    "prob": state.get("prob"),
-                    "models": state.get("models"),
-                    "mm_fc": state.get("mm_fc"),
-                    "mm": actual,
-                }
-            )
-            p0 = state.get("prob")
-            if p0 is not None and p0 >= cfg["rain_threshold"] and actual < RAIN_MIN:
-                last = state.get("last_false_alarm")
-                if not last or (now - datetime.fromisoformat(last)).total_seconds() > 3 * 3600:
-                    hh = int(state["hour"][-2:])
-                    msg = (
-                        f"☀️ โมเดลบอกฝน {p0:.0f}% ช่วง {hh:02d}:00-{(hh + 1) % 24:02d}:00 "
-                        f"แต่ในแปลงไม่พบฝน (วัดได้ {actual:.1f} มม.)"
-                    )
-                    rain_alerts.append(msg)
-                    state["last_false_alarm"] = now.isoformat(timespec="minutes")
-                    state["last_note"] = {"time": now.isoformat(timespec="minutes"), "kind": "false_alarm", "text": msg}
-        state.update(
-            {
-                "hour": hour_key,
-                "daily_start": daily,
-                "prob": hour_prob,
-                "models": hour_probs,
-                "mm_fc": hour_mm_fc,
-                "alerted": False,
-            }
-        )
-
-    hour_mm = since(state.get("daily_start"))
-    raining = rain_gauge["rate"] > 0 or (hour_mm is not None and hour_mm >= RAIN_MIN)
-    if raining and not state.get("alerted"):
-        fc = state.get("prob")
-        fc_mm = state.get("mm_fc")
-        head = f"🌧 ฝนตกในแปลง ชั่วโมงนี้ {hour_mm or 0:.1f} มม. (วันนี้ {daily:.1f} มม.)"
-        if fc is None:
-            kind, tag = "info", "ไม่มีพยากรณ์ชั่วโมงนี้เทียบ"
-        elif fc < LOW_PROB:
-            kind, tag = "miss", f"⚠️ โมเดลพลาด: บอกโอกาสฝนชั่วโมงนี้แค่ {fc:.0f}%"
-        else:
-            kind, tag = "match", f"✅ ตรงกับโมเดล: บอกโอกาสฝน {fc:.0f}%"
-        if fc_mm is not None:
-            tag += f" (คาดฝน ~{fc_mm:.1f} มม.)"
-        rain_alerts.append(head + "\n" + tag)
-        state["alerted"] = True
-        state["last_note"] = {"time": now.isoformat(timespec="minutes"), "kind": kind, "text": tag.replace("⚠️ ", "").replace("✅ ", "")}
-
-history = history[-2880:]  # เก็บย้อนหลังประมาณ 120 วัน
+history = history[-4000:]  # เก็บย้อนหลังประมาณ 3 เดือน
 
 data = {
     "garden_name": cfg["garden_name"],
     "updated_at": now.isoformat(timespec="minutes"),
-    "temp": temp,
-    "humidity": humidity,
-    "rain": rain,
-    "rain_day": rain_day,
-    "rain_models": rain_models,
-    "vpd": vpd,
-    "vpd_status": vpd_status,
-    "vpd_text": VPD_TEXT.get(vpd_status),
-    "vpd_stage": STAGE,
-    "vpd_range": vpd_range,
-    "vpd_match": vpd_match,
-    "th_source": th_source,
     "rain_threshold": cfg["rain_threshold"],
-    "rain_gauge": ({**rain_gauge, "hour_mm": hour_mm} if rain_gauge else None),
-    "hour_prob": hour_prob,
+    "sites": list(site_data.values()),
     "plots": plots,
-    "state": state,
-    "last_sent": old.get("last_sent"),
+    "state": new_states,
+    "debug": debug,
 }
 
-# ---------- 5) ส่ง LINE ----------
+# ---------- ส่ง LINE ----------
 ICON = {"skip": "✅", "ok": "✅", "wait": "⏳", "water": "💧", "unknown": "❓"}
 
 
 def build_message():
     lines = [f"{cfg['garden_name']} {now.strftime('%H:%M')}"]
-    if rain is not None:
-        lines.append(f"ฝนวันนี้มีโอกาส {rain:.0f}% (เฉลี่ย {len(rain_models)} โมเดล)")
-    else:
-        lines.append("ดึงพยากรณ์ฝนไม่ได้")
-    if rain_gauge:
-        lines.append(f"ฝนที่วัดได้วันนี้ {rain_gauge['daily']:.1f} มม.")
-    if temp is not None:
-        lines.append(f"อุณหภูมิ {temp:.1f}°C")
-    if vpd is not None:
-        lines.append(f"VPD {vpd:.2f} kPa")
-        if vpd_status:
-            lines.append(f"ระยะ{STAGE} ({vpd_range[0]}-{vpd_range[1]}): {VPD_TEXT[vpd_status]}")
-        if th_source == "indoor":
-            lines.append("(อุณหภูมิ/ความชื้นจากตัว gateway ในอาคาร)")
-    lines.append("")
-    for pl in plots:
-        s = "-" if pl["soil"] is None else f"{pl['soil']:.0f}%"
-        lines.append(f"{ICON[pl['status']]} {pl['name']}: ดิน {s} → {pl['text']}")
+    for S in site_data.values():
+        lines.append("")
+        lines.append(f"📍 {S['name']}")
+        if S["error"]:
+            lines.append(f"⚠️ อ่านข้อมูลจาก Ecowitt ไม่ได้ ({S['error']})")
+        if S["rain"] is not None:
+            lines.append(f"ฝนวันนี้มีโอกาส {S['rain']:.0f}% (เฉลี่ย {len(S['rain_models'])} โมเดล)")
+        else:
+            lines.append("ดึงพยากรณ์ฝนไม่ได้")
+        if S["rain_gauge"]:
+            lines.append(f"ฝนที่วัดได้วันนี้ {S['rain_gauge']['daily']:.1f} มม.")
+        if S["temp"] is not None:
+            lines.append(f"อุณหภูมิ {S['temp']:.1f}°C")
+        if S["vpd"] is not None:
+            lines.append(f"VPD {S['vpd']:.2f} kPa")
+            if S["vpd_status"]:
+                r = S["vpd_range"]
+                lines.append(f"ระยะ{S['vpd_stage']} ({r[0]}-{r[1]}): {VPD_TEXT[S['vpd_status']]}")
+            if S["th_source"] == "indoor":
+                lines.append("(อุณหภูมิ/ความชื้นจากตัว gateway ในอาคาร)")
+        for pl in [x for x in plots if x["site"] == S["id"]]:
+            s = "-" if pl["soil"] is None else f"{pl['soil']:.0f}%"
+            extra = ""
+            if len(pl["sensors"]) > 1:
+                extra = " (" + " / ".join(
+                    f"CH{x['channel']} " + ("-" if x["moisture"] is None else f"{x['moisture']:.0f}%") for x in pl["sensors"]
+                ) + ")"
+            lines.append(f"{ICON[pl['status']]} {pl['name']}: ดิน {s}{extra} → {pl['text']}")
+            bits = []
+            if pl["ec"] is not None:
+                bits.append(f"EC {pl['ec']:.0f} µS/cm")
+            if pl["soil_temp"] is not None:
+                bits.append(f"อุณหภูมิดิน {pl['soil_temp']:.1f}°C")
+            if bits:
+                lines.append("   " + " · ".join(bits))
     return "\n".join(lines)
 
 
-slot = f"{today}-{now.hour}"
 manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
-due = (
-    now.hour in cfg["alert_hours"]
-    and now.minute < 30
-    and data["last_sent"] != slot
-)
+# GitHub สั่งรันตามเวลาไม่ตรงเป๊ะ (ช้าได้เป็นสิบนาทีถึงชั่วโมง) จึงให้ส่งได้ภายใน 90 นาทีหลังเวลาที่ตั้ง
+sent = [x for x in (old.get("sent_slots") or []) if x.startswith(today)]
+due_slot = None
+for h in cfg["alert_hours"]:
+    mins = (now.hour - h) * 60 + now.minute
+    key = f"{today}-{h}"
+    if 0 <= mins <= 90 and key not in sent:
+        due_slot = key
+data["sent_slots"] = sent
 
 if manual:
     send_line("ทดสอบระบบ\n" + build_message())
-elif due:
+elif due_slot:
     if send_line(build_message()):
-        data["last_sent"] = slot
+        data["sent_slots"].append(due_slot)
 
 if rain_alerts and not manual:
     send_line("\n\n".join(rain_alerts))

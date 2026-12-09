@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>สวนแก่งกะอิ</title>
+<title>สวนทุเรียน</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;700;800&display=swap" rel="stylesheet">
@@ -38,58 +38,48 @@
     gap: 2vh;
     transition: transform 20s linear;
   }
-  header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 3vw;
-    flex-wrap: wrap;
-  }
-  h1 { font-size: clamp(26px, min(4vw, 7vh), 64px); font-weight: 800; line-height: 1.1; }
-  #clock { font-size: clamp(16px, min(2vw, 3.4vh), 36px); color: var(--muted); }
-  .top-stats { display: flex; gap: 3vw; }
-  .stat .v { font-size: clamp(32px, min(5vw, 9vh), 90px); font-weight: 800; line-height: 1; }
-  .stat .l { font-size: clamp(13px, min(1.4vw, 2.4vh), 24px); color: var(--muted); margin-top: .4vh; }
-  .stat.rain.high .v { color: var(--wet); }
-  .stat.vpd.ok .v { color: var(--good); }
-  .stat.vpd.low .v { color: var(--wet); }
-  .stat.vpd.high .v { color: var(--bad); }
-  .stat.rg .v { color: var(--wet); }
-  #raincheck { font-size: clamp(14px, min(1.8vw, 2.8vh), 30px); color: var(--muted); }
-  #raincheck b.miss { color: var(--bad); }
-  #raincheck b.false_alarm { color: var(--warn); }
-  #raincheck b.match { color: var(--good); }
-  #vpdline { font-size: clamp(14px, min(1.8vw, 2.8vh), 30px); color: var(--muted); }
-  #vpdline b { color: var(--text); }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 3vw; flex-wrap: wrap; }
+  h1 { font-size: clamp(24px, min(3.6vw, 6vh), 56px); font-weight: 800; line-height: 1.1; }
+  #clock { font-size: clamp(16px, min(2vw, 3.4vh), 34px); color: var(--muted); }
 
+  #main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5vw; }
+  #left { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1.2vh; min-height: 0; min-width: 0; }
   #plots {
-    flex: 1;
     min-height: 0;
     display: grid;
-    gap: 2.5vw;
-    grid-template-columns: repeat(var(--cols, 1), 1fr);
+    gap: 1.8vh 1.8vw;
+    grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows, 1), minmax(min-content, 1fr));
   }
+
+  /* การ์ดแปลง */
   .plot {
     background: var(--card);
     border: 2px solid var(--line);
     border-radius: 18px;
-    padding: 2vh 2vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1vh;
+    padding: 1.6vh 1.6vw;
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto 1fr auto;
+    column-gap: 1.8vw;
+    row-gap: .8vh;
     min-width: 0;
     min-height: 0;
     overflow: hidden;
   }
-  .plot .name { font-size: clamp(20px, min(3vw, 5vh), 52px); font-weight: 700; }
-  .plot .big { display: flex; align-items: baseline; gap: .6vw; }
-  .plot .num { font-size: clamp(48px, min(9vw, 17vh), 200px); font-weight: 800; line-height: .95; }
-  .plot .unit { font-size: clamp(22px, min(3.5vw, 6vh), 60px); color: var(--muted); }
+  .plot .head { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: .6vh 1vw; flex-wrap: wrap; }
+  .plot .name { font-size: clamp(18px, min(2.4vw, 4vh), 44px); font-weight: 700; }
+  .plot .where { font-size: clamp(12px, min(1.2vw, 2vh), 20px); color: var(--muted); font-weight: 400; margin-left: .8vw; }
+  .plot .left { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+  .plot .big { display: flex; align-items: baseline; gap: .5vw; }
+  .plot .num { font-size: clamp(40px, min(7vw, calc(21vh / var(--rows, 1))), 190px); font-weight: 800; line-height: 1; }
+  .plot .unit { font-size: clamp(18px, min(2.8vw, calc(8vh / var(--rows, 1))), 54px); color: var(--muted); }
+  .plot .sensors { font-size: clamp(12px, min(1.3vw, 2.2vh), 22px); color: var(--muted); margin-top: .4vh; }
+  .plot .right { display: flex; flex-direction: column; justify-content: center; gap: 1.2vh; min-width: 0; }
   .verdict {
-    font-size: clamp(18px, min(2.6vw, 4.4vh), 48px);
+    font-size: clamp(15px, min(1.9vw, 3.4vh), 36px);
     font-weight: 700;
-    padding: 1.4vh 1.6vw;
+    padding: .6vh 1vw;
     border-radius: 12px;
     width: fit-content;
     max-width: 100%;
@@ -98,10 +88,9 @@
   .wait .verdict { background: rgba(242,193,78,.16); color: var(--warn); }
   .water .verdict { background: rgba(255,122,89,.18); color: var(--bad); }
   .unknown .verdict { background: rgba(159,179,164,.16); color: var(--muted); }
-  .water { border-color: var(--bad); }
+  .plot.water { border-color: var(--bad); }
 
-  /* แถบวัดความชื้น: ช่วงแห้ง / กลาง / ชื้นพอ */
-  .gauge { position: relative; height: 3.2vh; min-height: 18px; display: flex; border-radius: 99px; overflow: hidden; }
+  .gauge { position: relative; height: 2.6vh; min-height: 14px; display: flex; border-radius: 99px; overflow: hidden; }
   .gauge i { display: block; height: 100%; }
   .gauge .dry { background: var(--dry); }
   .gauge .mid { background: var(--mid); }
@@ -111,13 +100,37 @@
     background: var(--text); border-radius: 3px; transform: translateX(-50%);
     box-shadow: 0 0 0 3px var(--card);
   }
-  .scale { display: flex; justify-content: space-between; color: var(--muted); font-size: clamp(14px, 1.5vw, 24px); margin-top: .8vh; }
+  .scale { display: flex; justify-content: space-between; color: var(--muted); font-size: clamp(12px, min(1.3vw, 2.2vh), 22px); margin-top: .6vh; }
 
-  footer { color: var(--muted); font-size: clamp(14px, 1.4vw, 22px); display: flex; justify-content: space-between; gap: 2vw; }
+  .chips { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .6vh 1.8vw; border-top: 1px solid var(--line); padding-top: .9vh; }
+  .kv .k { font-size: clamp(11px, min(1.1vw, 1.9vh), 19px); color: var(--muted); line-height: 1.2; }
+  .kv .v { font-size: clamp(16px, min(2vw, 3.4vh), 36px); font-weight: 700; line-height: 1.15; }
+  .kv .v small { font-size: .6em; font-weight: 400; color: var(--muted); }
+  .kv.rainhigh .v { color: var(--wet); }
+  .kv.vpd-ok .v { color: var(--good); }
+  .kv.vpd-low .v { color: var(--wet); }
+  .kv.vpd-high .v { color: var(--warn); }
+  .kv.err .v { color: var(--bad); font-size: clamp(13px, min(1.5vw, 2.6vh), 26px); }
+
+  /* มีหลายแปลง: การ์ดแคบลง จัดเป็นคอลัมน์เดียวในการ์ด */
+  .compact .plot { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); padding: 1.2vh 1.1vw; }
+  .compact .plot .name { font-size: clamp(15px, min(1.6vw, 3vh), 30px); }
+  .compact .kv .v { font-size: clamp(14px, min(1.4vw, 2.6vh), 26px); }
+  .compact .chips { gap: .4vh 1.1vw; }
+  .compact .plot .num { font-size: clamp(30px, min(4.4vw, 8vh), 100px); }
+  .compact .plot .unit { font-size: clamp(14px, min(1.8vw, 3.4vh), 36px); }
+  .compact .scale { font-size: clamp(10px, min(1vw, 1.7vh), 16px); white-space: nowrap; gap: 6px; }
+  .compact .verdict { font-size: clamp(13px, min(1.4vw, 2.6vh), 26px); }
+
+  #raincheck, #vpdline { font-size: clamp(12px, min(1.5vw, 2.5vh), 26px); color: var(--muted); line-height: 1.35; }
+  #raincheck b.miss { color: var(--bad); }
+  #raincheck b.false_alarm { color: var(--warn); }
+  #raincheck b.match { color: var(--good); }
+  #vpdline b { color: var(--text); }
+
+  footer { color: var(--muted); font-size: clamp(13px, 1.3vw, 21px); display: flex; justify-content: space-between; gap: 2vw; }
   #stale { color: var(--bad); font-weight: 700; }
 
-  #main { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.05fr 1fr; gap: 2.5vw; }
-  #left { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 1.5vh; min-height: 0; min-width: 0; }
   #mapbox { position: relative; min-height: 0; border-radius: 18px; overflow: hidden; border: 2px solid var(--line); background: var(--card); }
   #map { position: absolute; inset: 0; background: #0d1511; }
   #maplabel {
@@ -130,12 +143,21 @@
   #maplabel a { color: var(--muted); }
   .leaflet-container { font-family: inherit; }
   .basemap { filter: invert(1) hue-rotate(180deg) saturate(.45) brightness(.78) contrast(.9); }
+  .leaflet-tooltip.site {
+    background: rgba(16,26,20,.88); color: var(--text); border: 0; box-shadow: none;
+    font-weight: 700; font-size: clamp(12px, 1.4vw, 24px);
+  }
+  .leaflet-tooltip.site:before { display: none; }
+
   @media (max-width: 900px) {
-    #main { grid-template-columns: 1fr; }
-    #mapbox { min-height: 45vh; }
-    #stage { overflow-y: auto; }
+    #stage { height: auto; min-height: 100%; }
+    #main { display: block; }
+    #left { display: block; }
+    #plots { display: block; }
+    .plot { margin-bottom: 14px; grid-template-columns: 1fr; grid-template-rows: auto; row-gap: 10px; }
+    #mapbox { height: 55vh; margin-top: 14px; }
+    #raincheck, #vpdline { margin-top: 10px; }
     body { overflow: auto; }
-    #plots { grid-template-columns: 1fr !important; }
   }
   @media (prefers-reduced-motion: reduce) { #stage { transition: none; } }
 </style>
@@ -143,23 +165,14 @@
 <body>
 <div id="stage">
   <header>
-    <div>
-      <h1 id="garden">สวนแก่งกะอิ</h1>
-      <div id="clock"></div>
-    </div>
-    <div class="top-stats">
-      <div class="stat"><div class="v" id="temp">--</div><div class="l">อุณหภูมิ</div></div>
-      <div class="stat vpd" id="vpdbox"><div class="v" id="vpd">--</div><div class="l">VPD (kPa)</div></div>
-      <div class="stat rg" id="gaugebox" hidden><div class="v" id="gauge">--</div><div class="l" id="gaugel">ฝนที่วัดได้ (มม.)</div></div>
-      <div class="stat rain" id="rainbox"><div class="v" id="rain">--</div><div class="l">โอกาสฝนวันนี้</div></div>
-    </div>
+    <h1 id="garden">สวนทุเรียน</h1>
+    <div id="clock"></div>
   </header>
 
   <div id="main">
     <div id="left">
       <section id="plots"></section>
       <div id="raincheck"></div>
-      <div id="vpdline"></div>
     </div>
     <section id="mapbox">
       <div id="map"></div>
@@ -185,51 +198,71 @@ function tick() {
   });
 }
 
-function plotHTML(p) {
+function kv(label, value, cls = "") {
+  return `<div class="kv ${cls}"><div class="k">${label}</div><div class="v">${value}</div></div>`;
+}
+
+function plotHTML(p, site, threshold) {
   const a = p.water_below, b = p.skip_above - p.water_below, c = 100 - p.skip_above;
   const pos = p.soil === null ? null : Math.max(0, Math.min(100, p.soil));
+  const where = site && !site.name.includes(p.name) && !p.name.includes(site.name) ? `<span class="where">${site.name}</span>` : "";
+  const chips = [];
+  if (site) {
+    if (site.error) chips.push(kv("ข้อมูลจาก Ecowitt", "อ่านไม่ได้", "err"));
+    chips.push(kv("ฝนวันนี้", site.rain == null ? "--" : fmt(site.rain) + "%", site.rain != null && site.rain >= threshold ? "rainhigh" : ""));
+    chips.push(kv("อุณหภูมิ", site.temp == null ? "--" : fmt(site.temp, 1) + "°C"));
+    const vs = { ok: "เหมาะสม", low: "ต่ำไป", high: "สูงไป" }[site.vpd_status] || "";
+    const vl = site.vpd_range ? `VPD ระยะ${site.vpd_stage} ${site.vpd_range[0]}–${site.vpd_range[1]}` : "VPD";
+    chips.push(kv(vl, site.vpd == null ? "--" : fmt(site.vpd, 2) + ` <small>kPa ${vs}</small>`, site.vpd_status ? "vpd-" + site.vpd_status : ""));
+    if (site.rain_gauge) {
+      const h = site.rain_gauge.hour_mm;
+      chips.push(kv("ฝนที่วัดได้", fmt(site.rain_gauge.daily, 1) + " <small>มม.</small>" + (h ? ` <small>(ชม.นี้ ${fmt(h, 1)})</small>` : "")));
+    }
+  }
+  if (p.sensors && p.sensors.length > 1) chips.push(kv("ความชื้นแต่ละตัว", p.sensors.map(s => `<small>CH${s.channel}</small> ${fmt(s.moisture)}%`).join(" · ")));
+  if (p.ec != null) chips.push(kv("EC ดิน", `${fmt(p.ec)} <small>${p.ec_unit || "µS/cm"}</small>`));
+  if (p.soil_temp != null) chips.push(kv("อุณหภูมิดิน", fmt(p.soil_temp, 1) + "°C"));
   return `
   <article class="plot ${p.status}">
-    <div class="name">${p.name}</div>
-    <div class="big"><span class="num">${fmt(p.soil)}</span><span class="unit">%</span></div>
-    <div>
-      <div class="gauge">
-        <i class="dry" style="width:${a}%"></i><i class="mid" style="width:${b}%"></i><i class="wet" style="width:${c}%"></i>
-        ${pos === null ? "" : `<span class="mark" style="left:${pos}%"></span>`}
-      </div>
-      <div class="scale"><span>แห้ง &lt; ${p.water_below}%</span><span>ชื้นพอ &gt; ${p.skip_above}%</span></div>
+    <div class="head"><div class="name">${p.name}${where}</div><div class="verdict">${p.text}</div></div>
+    <div class="left">
+      <div class="big"><span class="num">${fmt(p.soil)}</span><span class="unit">%</span></div>
     </div>
-    <div class="verdict">${p.text}</div>
+    <div class="right">
+      <div>
+        <div class="gauge">
+          <i class="dry" style="width:${a}%"></i><i class="mid" style="width:${b}%"></i><i class="wet" style="width:${c}%"></i>
+          ${pos === null ? "" : `<span class="mark" style="left:${pos}%"></span>`}
+        </div>
+        <div class="scale"><span>แห้ง &lt; ${p.water_below}%</span><span>ชื้นพอ &gt; ${p.skip_above}%</span></div>
+      </div>
+    </div>
+    <div class="chips">${chips.join("")}</div>
   </article>`;
 }
 
 function render(d) {
+  if (!d.sites) { $("#stale").textContent = "กำลังอัปเดตรูปแบบข้อมูล รอระบบรันรอบถัดไป"; return; }
   $("#garden").textContent = d.garden_name;
   document.title = d.garden_name;
-  $("#temp").textContent = d.temp === null ? "--" : fmt(d.temp, 1) + "°";
-  $("#rain").textContent = d.rain === null ? "--" : fmt(d.rain) + "%";
-  $("#rainbox").classList.toggle("high", d.rain !== null && d.rain >= d.rain_threshold);
-  const g = d.rain_gauge;
-  $("#gaugebox").hidden = !g;
-  if (g) {
-    $("#gauge").textContent = fmt(g.daily, 1);
-    $("#gaugel").textContent = "ฝนวันนี้ (มม.)" + (g.hour_mm ? ` · ชม.นี้ ${fmt(g.hour_mm, 1)}` : "");
-  }
-  const note = d.state && d.state.last_note;
-  const fresh = note && (Date.now() - new Date(note.time).getTime()) < 6 * 3600 * 1000;
-  const label = { miss: "โมเดลพลาด", false_alarm: "โมเดลบอกฝนแต่ไม่ตก", match: "ตรงกับโมเดล", info: "" };
-  $("#raincheck").innerHTML = fresh
-    ? `ฝนจริงเทียบโมเดล: <b class="${note.kind}">${label[note.kind] || ""}</b> ${note.kind === "false_alarm" ? note.text.replace("☀️ ", "") : note.text}`
+  const byId = Object.fromEntries(d.sites.map(s => [s.id, s]));
+  const n = d.plots.length;
+  const cols = n <= 2 ? 1 : 2;
+  const rows = n <= 2 ? n : Math.ceil(n / 2);
+  const box = $("#plots");
+  box.style.setProperty("--cols", cols);
+  box.style.setProperty("--rows", rows);
+  box.className = n > 2 ? "compact" : "";
+  box.innerHTML = d.plots.map(p => plotHTML(p, byId[p.site], d.rain_threshold)).join("");
+
+  // สรุปฝนจริงเทียบโมเดล (เอาข้อความล่าสุดที่ยังสด)
+  const notes = Object.values(d.state || {}).map(s => s && s.last_note).filter(Boolean)
+    .filter(x => Date.now() - new Date(x.time).getTime() < 6 * 3600 * 1000)
+    .sort((x, y) => new Date(y.time) - new Date(x.time));
+  const note = notes[0];
+  $("#raincheck").innerHTML = note
+    ? `<b class="${note.kind}">ฝนจริงเทียบโมเดล · ${note.text.replace("☀️ ", "")}</b>`
     : "";
-  $("#vpd").textContent = d.vpd === null || d.vpd === undefined ? "--" : fmt(d.vpd, 2);
-  $("#vpdbox").className = "stat vpd " + (d.vpd_status || "");
-  if (d.vpd_range) {
-    $("#vpdline").innerHTML = `ระยะ<b>${d.vpd_stage}</b> เหมาะสม ${d.vpd_range[0]}–${d.vpd_range[1]} kPa · <b>${d.vpd_text || ""}</b>` +
-      (d.vpd_match && d.vpd_match.length ? `<br>ตอนนี้เข้าเกณฑ์ของระยะ: ${d.vpd_match.join(", ")}` : "") +
-      (d.th_source === "indoor" ? `<br>(อุณหภูมิ/ความชื้นจากตัว gateway ในอาคาร)` : "");
-  } else { $("#vpdline").textContent = ""; }
-  $("#plots").style.setProperty("--cols", Math.min(d.plots.length, 2));
-  $("#plots").innerHTML = d.plots.map(plotHTML).join("");
 
   const t = new Date(d.updated_at);
   $("#updated").textContent = "อัปเดตล่าสุด " + t.toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" });
@@ -305,14 +338,25 @@ async function loadRadar() {
 async function initMap() {
   try {
     const cfg = await (await fetch("config.json?t=" + Date.now())).json();
-    const c = [cfg.latitude, cfg.longitude];
-    map = L.map("map", { zoomControl: false, attributionControl: true }).setView(c, 7);
+    const sites = cfg.sites && cfg.sites.length ? cfg.sites : [{ name: "", latitude: cfg.latitude, longitude: cfg.longitude }];
+    map = L.map("map", { zoomControl: false, attributionControl: true });
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 9, className: "basemap", attribution: "© OpenStreetMap"
     }).addTo(map);
-    [50, 100].forEach(km => L.circle(c, { radius: km * 1000, color: "#eef2e8", weight: 1, opacity: .45, dashArray: "4 6", fill: false, interactive: false }).addTo(map));
-    L.circleMarker(c, { radius: 9, color: "#fff", weight: 3, fillColor: "#ff7a59", fillOpacity: 1 }).addTo(map);
-    new ResizeObserver(() => map.invalidateSize()).observe($("#mapbox"));
+    const pts = sites.map(s => [s.latitude, s.longitude]);
+    sites.forEach(s => {
+      const c = [s.latitude, s.longitude];
+      [50, 100].forEach(km => L.circle(c, { radius: km * 1000, color: "#eef2e8", weight: 1, opacity: .45, dashArray: "4 6", fill: false, interactive: false }).addTo(map));
+      const m = L.circleMarker(c, { radius: 9, color: "#fff", weight: 3, fillColor: "#ff7a59", fillOpacity: 1 }).addTo(map);
+      if (sites.length > 1 && s.name) m.bindTooltip(s.name, { permanent: true, direction: "right", offset: [10, 0], className: "site" });
+    });
+    const fit = () => {
+      map.invalidateSize();
+      if (pts.length > 1) map.fitBounds(pts, { paddingTopLeft: [60, 60], paddingBottomRight: [60, 150], maxZoom: 7 });
+      else map.setView(pts[0], 7);
+    };
+    fit();
+    new ResizeObserver(fit).observe($("#mapbox"));
     loadRadar();
     setInterval(loadRadar, 5 * 60 * 1000);
   } catch (e) {

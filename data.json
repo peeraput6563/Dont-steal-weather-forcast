@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-11T04:33+07:00",
+ "updated_at": "2026-12-11T05:49+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,7 +9,7 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 24.8,
+   "temp": 25.0,
    "humidity": 99.0,
    "th_source": "outdoor",
    "rain_gauge": {
@@ -26,7 +26,7 @@
     "gfs_seamless": 52,
     "icon_seamless": 38
    },
-   "hour_prob": 3,
+   "hour_prob": 1,
    "vpd": 0.03,
    "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
@@ -37,8 +37,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 22.4,
-   "humidity": 94.0,
+   "temp": 22.0,
+   "humidity": 95.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -55,7 +55,7 @@
     "icon_seamless": 8
    },
    "hour_prob": 2,
-   "vpd": 0.16,
+   "vpd": 0.13,
    "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
   }
@@ -104,15 +104,15 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-11T04",
+   "hour": "2026-12-11T05",
    "daily_start": 0.0,
-   "prob": 3,
+   "prob": 1,
    "models": {
-    "ecmwf_ifs025": 4,
+    "ecmwf_ifs025": 3,
     "gfs_seamless": 0,
-    "icon_seamless": 5
+    "icon_seamless": 0
    },
-   "mm_fc": 0.0,
+   "mm_fc": 0.1,
    "alerted": false,
    "last_note": {
     "time": "2026-12-04T17:28+07:00",
@@ -126,12 +126,12 @@
    }
   },
   "kamphaengphet": {
-   "hour": "2026-12-11T04",
+   "hour": "2026-12-11T05",
    "daily_start": 0.0,
    "prob": 2,
    "models": {
     "ecmwf_ifs025": 2,
-    "gfs_seamless": 0,
+    "gfs_seamless": 1,
     "icon_seamless": 3
    },
    "mm_fc": 0.0,
@@ -170,41 +170,41 @@
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1796938344",
+      "time": "1796942964",
       "unit": "%",
       "value": "43"
      },
      "ad": {
-      "time": "1796938344",
+      "time": "1796942964",
       "unit": "",
       "value": "219"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1796938344",
+      "time": "1796942964",
       "unit": "%",
       "value": "19"
      },
      "ad": {
-      "time": "1796938344",
+      "time": "1796942964",
       "unit": "",
       "value": "468"
      },
      "temperature": {
-      "time": "1796938344",
+      "time": "1796942964",
       "unit": "℃",
-      "value": "26.8"
+      "value": "26.6"
      },
      "ec": {
-      "time": "1796938344",
+      "time": "1796942964",
       "unit": "μS/cm",
       "value": "10"
      },
      "ec_ad": {
-      "time": "1796938344",
+      "time": "1796942964",
       "unit": "",
-      "value": "402"
+      "value": "401"
      }
     }
    }

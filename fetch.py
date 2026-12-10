@@ -59,20 +59,14 @@ SITES = cfg.get("sites") or [
     }
 ]
 MODELS = cfg.get("models", ["ecmwf_ifs025", "gfs_seamless", "icon_seamless", "jma_seamless"])
-STAGES = cfg.get("vpd_stages", {})
 RAIN_MIN = cfg.get("rain_min_mm", 0.2)   # ต่ำกว่านี้ถือว่า "ไม่มีฝน"
 LOW_PROB = cfg.get("low_prob", 30)       # โมเดลบอกต่ำกว่านี้ถือว่า "บอกว่าไม่ตก"
-VPD_TEXT = {
-    "ok": "อยู่ในช่วงเหมาะสม",
-    "low": "ต่ำกว่าช่วงเหมาะสม (อากาศชื้นมาก)",
-    "high": "สูงกว่าช่วงเหมาะสม (อากาศแห้ง พืชคายน้ำมาก)",
-}
 
 old_states = old.get("state") or {}
 if "hour" in old_states:  # ข้อมูลรุ่นเก่า (มีที่ตั้งเดียว)
     old_states = {SITES[0]["id"]: old_states}
 
-rain_alerts = []
+alerts = []
 new_states = {}
 debug = {}
 
@@ -228,7 +222,7 @@ def compare_rain(site, gauge, fc):
                             f"☀️ {site['name']}: โมเดลบอกฝน {p0:.0f}% ช่วง {hh:02d}:00-{(hh + 1) % 24:02d}:00 "
                             f"แต่ในแปลงไม่พบฝน (วัดได้ {actual:.1f} มม.)"
                         )
-                        rain_alerts.append(msg)
+                        alerts.append(msg)
                         state["last_false_alarm"] = now.isoformat(timespec="minutes")
                         state["last_note"] = {"time": now.isoformat(timespec="minutes"), "kind": "false_alarm", "text": msg}
             state.update(
@@ -255,7 +249,7 @@ def compare_rain(site, gauge, fc):
                 kind, tag = "match", f"✅ ตรงกับโมเดล: บอกโอกาสฝน {p_fc:.0f}%"
             if fc_mm is not None:
                 tag += f" (คาดฝน ~{fc_mm:.1f} มม.)"
-            rain_alerts.append(head + "\n" + tag)
+            alerts.append(head + "\n" + tag)
             state["alerted"] = True
             state["last_note"] = {
                 "time": now.isoformat(timespec="minutes"),
@@ -264,6 +258,38 @@ def compare_rain(site, gauge, fc):
             }
     new_states[site["id"]] = state
     return hour_mm
+
+
+# ---------- เตือนเมื่อ VPD สูงเกินเกณฑ์ ----------
+def check_vpd_alert(site, S):
+    th = cfg.get("vpd_alert_above")
+    st = new_states.setdefault(site["id"], dict(old_states.get(site["id"]) or {}))
+    va = dict(st.get("vpd_alert") or {})
+    vpd = S["vpd"]
+    if th is None or vpd is None:
+        return
+    S["vpd_alert"] = vpd > th
+    repeat = cfg.get("vpd_alert_repeat_hours", 2)
+    if vpd > th:
+        last = va.get("last")
+        due = (not va.get("active")) or (
+            last and (now - datetime.fromisoformat(last)).total_seconds() > repeat * 3600
+        )
+        if due:
+            msg = (
+                f"🔥 {site['name']}: VPD {vpd:.2f} kPa เกิน {th} "
+                f"(อุณหภูมิ {S['temp']:.1f}°C ความชื้นอากาศ {S['humidity']:.0f}%)\n"
+                f"ระดับ: {S['vpd_level'] or 'สูง'} {cfg.get('vpd_alert_advice', '')}".rstrip()
+            )
+            if S["th_source"] == "indoor":
+                msg += "\n(ค่าจาก gateway ในอาคาร อาจไม่ตรงกับในสวน)"
+            alerts.append(msg)
+            va = {"active": True, "last": now.isoformat(timespec="minutes")}
+        else:
+            va["active"] = True
+    elif vpd <= th - 0.2:  # ลงต่ำกว่าเกณฑ์พอสมควรจึงถือว่ากลับปกติ กันเตือนซ้ำรัว
+        va = {"active": False, "last": va.get("last")}
+    st["vpd_alert"] = va
 
 
 # ---------- ประมวลผลแต่ละที่ตั้ง ----------
@@ -289,6 +315,7 @@ for site in SITES:
         "humidity": None,
         "th_source": None,
         "rain_gauge": None,
+        "vpd_alert": False,
     }
     soils = {}
     gauge = None
@@ -321,27 +348,26 @@ for site in SITES:
     S.update({k: fc[k] for k in ("rain", "rain_day", "rain_models", "hour_prob")})
 
     # VPD
-    stage = site.get("stage") or cfg.get("current_stage")
     vpd = None
     if S["temp"] is not None and S["humidity"] is not None:
         svp = 0.6108 * math.exp(17.27 * S["temp"] / (S["temp"] + 237.3))  # kPa
         vpd = round(svp * (1 - S["humidity"] / 100), 2)
-    vpd_range = STAGES.get(stage)
-    vpd_status = None
-    if vpd is not None and vpd_range:
-        vpd_status = "low" if vpd < vpd_range[0] else "high" if vpd > vpd_range[1] else "ok"
+    level = None
+    if vpd is not None:
+        for lv in cfg.get("vpd_levels", []):
+            if lv.get("max") is None or vpd <= lv["max"]:
+                level = lv
+                break
     S.update(
         {
             "vpd": vpd,
-            "vpd_status": vpd_status,
-            "vpd_text": VPD_TEXT.get(vpd_status),
-            "vpd_stage": stage,
-            "vpd_range": vpd_range,
-            "vpd_match": [n for n, (lo, hi) in STAGES.items() if vpd is not None and lo <= vpd <= hi],
+            "vpd_level": level["label"] if level else None,
+            "vpd_tone": level.get("tone") if level else None,
         }
     )
 
     hour_mm = compare_rain(site, gauge, fc)
+    check_vpd_alert(site, S)
     if gauge:
         S["rain_gauge"] = {**gauge, "hour_mm": hour_mm}
     site_data[site["id"]] = S
@@ -427,10 +453,7 @@ def build_message():
         if S["temp"] is not None:
             lines.append(f"อุณหภูมิ {S['temp']:.1f}°C")
         if S["vpd"] is not None:
-            lines.append(f"VPD {S['vpd']:.2f} kPa")
-            if S["vpd_status"]:
-                r = S["vpd_range"]
-                lines.append(f"ระยะ{S['vpd_stage']} ({r[0]}-{r[1]}): {VPD_TEXT[S['vpd_status']]}")
+            lines.append(f"VPD {S['vpd']:.2f} kPa" + (f" · {S['vpd_level']}" if S["vpd_level"] else ""))
             if S["th_source"] == "indoor":
                 lines.append("(อุณหภูมิ/ความชื้นจากตัว gateway ในอาคาร)")
         for pl in [x for x in plots if x["site"] == S["id"]]:
@@ -468,8 +491,8 @@ elif due_slot:
     if send_line(build_message()):
         data["sent_slots"].append(due_slot)
 
-if rain_alerts and not manual:
-    send_line("\n\n".join(rain_alerts))
+if alerts:
+    send_line("\n\n".join(alerts))
 
 with open("data.json", "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, indent=1)

@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-10T14:24+07:00",
+ "updated_at": "2026-12-10T16:31+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 33.5,
-   "humidity": 70.0,
+   "temp": 30.3,
+   "humidity": 80.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -18,23 +18,26 @@
     "rate": 0.0,
     "hour_mm": 0.0
    },
-   "rain": 74,
+   "rain": 69,
    "rain_day": 74,
    "rain_models": {
     "ecmwf_ifs025": 96,
     "gfs_seamless": 77,
-    "icon_seamless": 48
+    "icon_seamless": 33
    },
-   "hour_prob": 59,
-   "vpd": 1.55,
-   "vpd_status": "high",
-   "vpd_text": "สูงกว่าช่วงเหมาะสม (อากาศแห้ง พืชคายน้ำมาก)",
+   "hour_prob": 69,
+   "vpd": 0.86,
+   "vpd_status": "low",
+   "vpd_text": "ต่ำกว่าช่วงเหมาะสม (อากาศชื้นมาก)",
    "vpd_stage": "ใบเพสลาด",
    "vpd_range": [
     1.0,
     1.5
    ],
-   "vpd_match": []
+   "vpd_match": [
+    "แตกใบอ่อน",
+    "ก่อนเก็บเกี่ยว"
+   ]
   },
   {
    "id": "kamphaengphet",
@@ -42,8 +45,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 35.4,
-   "humidity": 45.0,
+   "temp": 31.9,
+   "humidity": 55.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -59,7 +62,7 @@
     "icon_seamless": 5
    },
    "hour_prob": 0,
-   "vpd": 3.16,
+   "vpd": 2.13,
    "vpd_status": "high",
    "vpd_text": "สูงกว่าช่วงเหมาะสม (อากาศแห้ง พืชคายน้ำมาก)",
    "vpd_stage": "ใบเพสลาด",
@@ -114,15 +117,15 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-10T14",
+   "hour": "2026-12-10T16",
    "daily_start": 0.8,
-   "prob": 59,
+   "prob": 69,
    "models": {
-    "ecmwf_ifs025": 73,
-    "gfs_seamless": 55,
-    "icon_seamless": 48
+    "ecmwf_ifs025": 96,
+    "gfs_seamless": 77,
+    "icon_seamless": 33
    },
-   "mm_fc": 0.4,
+   "mm_fc": 0.3,
    "alerted": false,
    "last_note": {
     "time": "2026-12-04T17:28+07:00",
@@ -132,7 +135,7 @@
    "last_false_alarm": "2026-12-04T17:28+07:00"
   },
   "kamphaengphet": {
-   "hour": "2026-12-10T14",
+   "hour": "2026-12-10T16",
    "daily_start": 0.0,
    "prob": 0,
    "models": {
@@ -171,29 +174,29 @@
    "soil": {
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1796887464",
+      "time": "1796895084",
       "unit": "%",
-      "value": "22"
+      "value": "20"
      },
      "ad": {
-      "time": "1796887464",
+      "time": "1796895084",
       "unit": "",
-      "value": "511"
+      "value": "482"
      },
      "temperature": {
-      "time": "1796887464",
+      "time": "1796895084",
       "unit": "℃",
-      "value": "31.3"
+      "value": "31.2"
      },
      "ec": {
-      "time": "1796887464",
+      "time": "1796895084",
       "unit": "μS/cm",
-      "value": "30"
+      "value": "20"
      },
      "ec_ad": {
-      "time": "1796887464",
+      "time": "1796895084",
       "unit": "",
-      "value": "408"
+      "value": "406"
      }
     }
    }

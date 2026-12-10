@@ -1,19 +1,22 @@
 {
   "garden_name": "สวนทุเรียน",
   "rain_threshold": 75,
+  "vpd_levels": [
+    {"max": 0.4, "label": "อากาศชื้นมาก", "tone": "low"},
+    {"max": 0.8, "label": "แรงดึงน้ำต่ำ", "tone": "low"},
+    {"max": 1.2, "label": "ค่อนข้างเหมาะสม", "tone": "ok"},
+    {"max": 1.5, "label": "เริ่มแห้ง", "tone": "warn"},
+    {"max": 2.0, "label": "สูง ระวังการสูญเสียน้ำ", "tone": "warn"},
+    {"max": 2.5, "label": "สูงมาก", "tone": "high"},
+    {"max": null, "label": "เสี่ยงต่อความเครียดจากบรรยากาศ", "tone": "alert"}
+  ],
+  "vpd_alert_above": 2.5,
+  "vpd_alert_repeat_hours": 4,
+  "vpd_alert_advice": "ควรพ่นน้ำ/รดน้ำลดความร้อน",
   "rain_min_mm": 0.2,
   "low_prob": 30,
   "models": ["ecmwf_ifs025", "gfs_seamless", "icon_seamless", "jma_seamless"],
   "alert_hours": [7, 12, 17],
-  "current_stage": "ใบเพสลาด",
-  "vpd_stages": {
-    "แตกใบอ่อน": [0.8, 1.2],
-    "ใบเพสลาด": [1.0, 1.5],
-    "ออกดอก": [0.9, 1.3],
-    "ติดผลเล็ก": [1.0, 1.5],
-    "ขยายผล": [1.0, 1.4],
-    "ก่อนเก็บเกี่ยว": [0.8, 1.2]
-  },
   "sites": [
     {
       "id": "chumphon",

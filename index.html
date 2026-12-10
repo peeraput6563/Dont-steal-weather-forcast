@@ -110,6 +110,11 @@
   .kv.vpd-ok .v { color: var(--good); }
   .kv.vpd-low .v { color: var(--wet); }
   .kv.vpd-high .v { color: var(--warn); }
+  .kv.tone-low .v { color: var(--wet); }
+  .kv.tone-ok .v { color: var(--good); }
+  .kv.tone-warn .v { color: var(--warn); }
+  .kv.tone-high .v { color: #ff9a4d; }
+  .kv.tone-alert .v, .kv.vpd-alert .v { color: var(--bad); }
   .kv.err .v { color: var(--bad); font-size: clamp(13px, min(1.5vw, 2.6vh), 26px); }
 
   /* มีหลายแปลง: การ์ดแคบลง จัดเป็นคอลัมน์เดียวในการ์ด */
@@ -211,9 +216,7 @@ function plotHTML(p, site, threshold) {
     if (site.error) chips.push(kv("ข้อมูลจาก Ecowitt", "อ่านไม่ได้", "err"));
     chips.push(kv("ฝนวันนี้", site.rain == null ? "--" : fmt(site.rain) + "%", site.rain != null && site.rain >= threshold ? "rainhigh" : ""));
     chips.push(kv("อุณหภูมิ", site.temp == null ? "--" : fmt(site.temp, 1) + "°C"));
-    const vs = { ok: "เหมาะสม", low: "ต่ำไป", high: "สูงไป" }[site.vpd_status] || "";
-    const vl = site.vpd_range ? `VPD ระยะ${site.vpd_stage} ${site.vpd_range[0]}–${site.vpd_range[1]}` : "VPD";
-    chips.push(kv(vl, site.vpd == null ? "--" : fmt(site.vpd, 2) + ` <small>kPa ${vs}</small>`, site.vpd_status ? "vpd-" + site.vpd_status : ""));
+    chips.push(kv("VPD", site.vpd == null ? "--" : fmt(site.vpd, 2) + ` <small>kPa ${site.vpd_level || ""}</small>`, site.vpd_tone ? "tone-" + site.vpd_tone : ""));
     if (site.rain_gauge) {
       const h = site.rain_gauge.hour_mm;
       chips.push(kv("ฝนที่วัดได้", fmt(site.rain_gauge.daily, 1) + " <small>มม.</small>" + (h ? ` <small>(ชม.นี้ ${fmt(h, 1)})</small>` : "")));

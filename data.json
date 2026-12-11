@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-11T23:40+07:00",
+ "updated_at": "2026-12-12T01:04+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,7 +9,7 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 25.2,
+   "temp": 25.5,
    "humidity": 99.0,
    "th_source": "outdoor",
    "rain_gauge": {
@@ -19,14 +19,10 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 0,
-   "rain_day": 58,
-   "rain_models": {
-    "ecmwf_ifs025": 0,
-    "gfs_seamless": 1,
-    "icon_seamless": 0
-   },
-   "hour_prob": 0,
+   "rain": null,
+   "rain_day": null,
+   "rain_models": {},
+   "hour_prob": null,
    "vpd": 0.03,
    "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
@@ -37,25 +33,21 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 24.3,
-   "humidity": 96.0,
+   "temp": 24.0,
+   "humidity": 97.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
-    "daily": 5.3,
+    "daily": 0.0,
     "rate": 0.0,
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 22,
-   "rain_day": 56,
-   "rain_models": {
-    "ecmwf_ifs025": 27,
-    "gfs_seamless": 34,
-    "icon_seamless": 5
-   },
-   "hour_prob": 22,
-   "vpd": 0.12,
+   "rain": null,
+   "rain_day": null,
+   "rain_models": {},
+   "hour_prob": null,
+   "vpd": 0.09,
    "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
   }
@@ -104,15 +96,11 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-11T23",
+   "hour": "2026-12-12T01",
    "daily_start": 0.0,
-   "prob": 0,
-   "models": {
-    "ecmwf_ifs025": 0,
-    "gfs_seamless": 1,
-    "icon_seamless": 0
-   },
-   "mm_fc": 0.0,
+   "prob": null,
+   "models": {},
+   "mm_fc": null,
    "alerted": false,
    "last_note": {
     "time": "2026-12-04T17:28+07:00",
@@ -126,15 +114,11 @@
    }
   },
   "kamphaengphet": {
-   "hour": "2026-12-11T23",
-   "daily_start": 5.3,
-   "prob": 22,
-   "models": {
-    "ecmwf_ifs025": 27,
-    "gfs_seamless": 34,
-    "icon_seamless": 5
-   },
-   "mm_fc": 0.0,
+   "hour": "2026-12-12T01",
+   "daily_start": 0.0,
+   "prob": null,
+   "models": {},
+   "mm_fc": null,
    "alerted": false,
    "vpd_alert": {
     "active": false,
@@ -170,39 +154,39 @@
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1797007164",
+      "time": "1797012204",
       "unit": "%",
       "value": "64"
      },
      "ad": {
-      "time": "1797007164",
+      "time": "1797012204",
       "unit": "",
-      "value": "294"
+      "value": "293"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1797007164",
+      "time": "1797012204",
       "unit": "%",
-      "value": "56"
+      "value": "55"
      },
      "ad": {
-      "time": "1797007164",
+      "time": "1797012204",
       "unit": "",
-      "value": "1005"
+      "value": "991"
      },
      "temperature": {
-      "time": "1797007164",
+      "time": "1797012204",
       "unit": "℃",
-      "value": "26.5"
+      "value": "26.4"
      },
      "ec": {
-      "time": "1797007164",
+      "time": "1797012204",
       "unit": "μS/cm",
       "value": "180"
      },
      "ec_ad": {
-      "time": "1797007164",
+      "time": "1797012204",
       "unit": "",
       "value": "476"
      }
@@ -210,9 +194,5 @@
    }
   }
  },
- "sent_slots": [
-  "2026-12-11-7",
-  "2026-12-11-12",
-  "2026-12-11-17"
- ]
+ "sent_slots": []
 }

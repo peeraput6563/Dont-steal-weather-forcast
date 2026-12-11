@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-11T17:46+07:00",
+ "updated_at": "2026-12-11T19:06+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 28.4,
-   "humidity": 90.0,
+   "temp": 26.6,
+   "humidity": 97.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -19,15 +19,15 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 46,
-   "rain_day": 65,
+   "rain": 18,
+   "rain_day": 59,
    "rain_models": {
-    "ecmwf_ifs025": 79,
-    "gfs_seamless": 41,
-    "icon_seamless": 18
+    "ecmwf_ifs025": 51,
+    "gfs_seamless": 1,
+    "icon_seamless": 3
    },
-   "hour_prob": 46,
-   "vpd": 0.39,
+   "hour_prob": 17,
+   "vpd": 0.1,
    "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
   },
@@ -37,27 +37,27 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 28.5,
-   "humidity": 79.0,
+   "temp": 25.1,
+   "humidity": 88.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
-    "daily": 0.0,
+    "daily": 5.3,
     "rate": 0.0,
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 46,
-   "rain_day": 50,
+   "rain": 44,
+   "rain_day": 48,
    "rain_models": {
-    "ecmwf_ifs025": 92,
-    "gfs_seamless": 37,
+    "ecmwf_ifs025": 73,
+    "gfs_seamless": 49,
     "icon_seamless": 10
    },
-   "hour_prob": 31,
-   "vpd": 0.82,
-   "vpd_level": "ค่อนข้างเหมาะสม",
-   "vpd_tone": "ok"
+   "hour_prob": 41,
+   "vpd": 0.38,
+   "vpd_level": "อากาศชื้นมาก",
+   "vpd_tone": "low"
   }
  ],
  "plots": [
@@ -82,7 +82,7 @@
   {
    "name": "กำแพงเพชร แปลงหลัง",
    "site": "kamphaengphet",
-   "soil": 63.0,
+   "soil": 66.0,
    "sensors": [
     {
      "channel": 1,
@@ -90,7 +90,7 @@
     },
     {
      "channel": 2,
-     "moisture": 63.0
+     "moisture": 66.0
     }
    ],
    "ec": null,
@@ -98,21 +98,21 @@
    "soil_temp": null,
    "water_below": 50,
    "skip_above": 65,
-   "status": "ok",
-   "text": "ยังไม่ต้องรดน้ำ"
+   "status": "skip",
+   "text": "ดินชื้นพอ ไม่ต้องรดน้ำ"
   }
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-11T17",
+   "hour": "2026-12-11T19",
    "daily_start": 0.0,
-   "prob": 46,
+   "prob": 17,
    "models": {
-    "ecmwf_ifs025": 79,
-    "gfs_seamless": 41,
-    "icon_seamless": 18
+    "ecmwf_ifs025": 51,
+    "gfs_seamless": 0,
+    "icon_seamless": 0
    },
-   "mm_fc": 0.1,
+   "mm_fc": 0.0,
    "alerted": false,
    "last_note": {
     "time": "2026-12-04T17:28+07:00",
@@ -126,15 +126,15 @@
    }
   },
   "kamphaengphet": {
-   "hour": "2026-12-11T17",
-   "daily_start": 0.0,
-   "prob": 31,
+   "hour": "2026-12-11T19",
+   "daily_start": 5.3,
+   "prob": 41,
    "models": {
-    "ecmwf_ifs025": 53,
-    "gfs_seamless": 37,
-    "icon_seamless": 3
+    "ecmwf_ifs025": 73,
+    "gfs_seamless": 42,
+    "icon_seamless": 8
    },
-   "mm_fc": 0.0,
+   "mm_fc": 0.4,
    "alerted": false,
    "vpd_alert": {
     "active": false,
@@ -170,41 +170,41 @@
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1796985984",
+      "time": "1796990784",
       "unit": "%",
-      "value": "63"
+      "value": "66"
      },
      "ad": {
-      "time": "1796985984",
+      "time": "1796990784",
       "unit": "",
-      "value": "288"
+      "value": "300"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1796985984",
+      "time": "1796990784",
       "unit": "%",
-      "value": "45"
+      "value": "56"
      },
      "ad": {
-      "time": "1796985984",
+      "time": "1796990784",
       "unit": "",
-      "value": "845"
+      "value": "1005"
      },
      "temperature": {
-      "time": "1796985984",
+      "time": "1796990784",
       "unit": "℃",
-      "value": "27.6"
+      "value": "27.2"
      },
      "ec": {
-      "time": "1796985984",
+      "time": "1796990784",
       "unit": "μS/cm",
-      "value": "100"
+      "value": "180"
      },
      "ec_ad": {
-      "time": "1796985984",
+      "time": "1796990784",
       "unit": "",
-      "value": "442"
+      "value": "477"
      }
     }
    }

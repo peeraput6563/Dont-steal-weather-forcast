@@ -10,6 +10,7 @@ now = datetime.now(TZ)
 today = now.strftime("%Y-%m-%d")
 hour_key = now.strftime("%Y-%m-%dT%H")
 prev_hour_key = (now - timedelta(hours=1)).strftime("%Y-%m-%dT%H")
+today_key = now.strftime("%Y-%m-%d")
 
 
 def env(name):
@@ -195,12 +196,48 @@ def compare_rain(site, gauge, fc):
     if gauge:
         daily = gauge["daily"]
 
+        last_daily = state.get("last_daily")
+
         def since(start_daily):
             if start_daily is None:
                 return None
-            return round(daily - start_daily, 1) if daily >= start_daily else round(daily, 1)
+            if daily >= start_daily:
+                return round(daily - start_daily, 1)
+            # ตัวนับรายวันรีเซ็ตตอนเที่ยงคืน: รวมฝนก่อนเที่ยงคืน (ค่าล่าสุดที่เห็น) + ฝนหลังเที่ยงคืน
+            before = max((last_daily or start_daily) - start_daily, 0)
+            return round(before + daily, 1)
+
+        def rain_alert(st, hh_label, mm, p_fc, fc_mm, late=False):
+            head = f"🌧 {site['name']}: ฝนตกในแปลง {hh_label} {mm:.1f} มม. (วันนี้ {daily:.1f} มม.)"
+            if p_fc is None:
+                kind, tag = "info", "ไม่มีพยากรณ์ชั่วโมงนั้นเทียบ"
+            elif p_fc < LOW_PROB:
+                kind, tag = "miss", f"⚠️ โมเดลพลาด: บอกโอกาสฝนแค่ {p_fc:.0f}%"
+            else:
+                kind, tag = "match", f"✅ ตรงกับโมเดล: บอกโอกาสฝน {p_fc:.0f}%"
+            if fc_mm is not None:
+                tag += f" (คาดฝน ~{fc_mm:.1f} มม.)"
+            alerts.append(head + "\n" + tag)
+            st["last_note"] = {
+                "time": now.isoformat(timespec="minutes"),
+                "kind": kind,
+                "text": site["name"] + ": " + tag.replace("⚠️ ", "").replace("✅ ", ""),
+            }
+
+        # ขึ้นวันใหม่: เก็บยอดฝนของเมื่อวานไว้สรุป
+        if state.get("last_date") and state["last_date"] != today_key and last_daily is not None:
+            state["yesterday"] = {
+                "date": state["last_date"],
+                "mm": last_daily,
+                "model_prob": state.get("last_rain_day"),
+            }
 
         if state.get("hour") != hour_key:  # เริ่มชั่วโมงใหม่: สรุปชั่วโมงที่แล้ว
+            if state.get("hour") and state.get("daily_start") is not None:
+                actual_any = since(state["daily_start"])
+                if actual_any >= RAIN_MIN and not state.get("alerted"):
+                    label = f"ระหว่าง {state.get('last_time') or state['hour'][-2:] + ':00'}-{now.strftime('%H:%M')} น."
+                    rain_alert(state, label, actual_any, state.get("prob"), state.get("mm_fc"), late=True)
             if state.get("hour") == prev_hour_key and state.get("daily_start") is not None:
                 actual = since(state["daily_start"])
                 history.append(
@@ -239,23 +276,13 @@ def compare_rain(site, gauge, fc):
         hour_mm = since(state.get("daily_start"))
         raining = gauge["rate"] > 0 or (hour_mm is not None and hour_mm >= RAIN_MIN)
         if raining and not state.get("alerted"):
-            p_fc, fc_mm = state.get("prob"), state.get("mm_fc")
-            head = f"🌧 {site['name']}: ฝนตกในแปลง ชั่วโมงนี้ {hour_mm or 0:.1f} มม. (วันนี้ {daily:.1f} มม.)"
-            if p_fc is None:
-                kind, tag = "info", "ไม่มีพยากรณ์ชั่วโมงนี้เทียบ"
-            elif p_fc < LOW_PROB:
-                kind, tag = "miss", f"⚠️ โมเดลพลาด: บอกโอกาสฝนชั่วโมงนี้แค่ {p_fc:.0f}%"
-            else:
-                kind, tag = "match", f"✅ ตรงกับโมเดล: บอกโอกาสฝน {p_fc:.0f}%"
-            if fc_mm is not None:
-                tag += f" (คาดฝน ~{fc_mm:.1f} มม.)"
-            alerts.append(head + "\n" + tag)
+            rain_alert(state, "ชั่วโมงนี้", hour_mm or 0, state.get("prob"), state.get("mm_fc"))
             state["alerted"] = True
-            state["last_note"] = {
-                "time": now.isoformat(timespec="minutes"),
-                "kind": kind,
-                "text": site["name"] + ": " + tag.replace("⚠️ ", "").replace("✅ ", ""),
-            }
+        state["last_daily"] = daily
+        state["last_time"] = now.strftime("%H:%M")
+        state["last_date"] = today_key
+        if fc.get("rain_day") is not None:
+            state["last_rain_day"] = fc["rain_day"]
     new_states[site["id"]] = state
     return hour_mm
 
@@ -450,6 +477,10 @@ def build_message():
             lines.append("ดึงพยากรณ์ฝนไม่ได้")
         if S["rain_gauge"]:
             lines.append(f"ฝนที่วัดได้วันนี้ {S['rain_gauge']['daily']:.1f} มม.")
+            y = (new_states.get(S["id"], {}).get("yesterday") or {})
+            if y.get("date") == (now - timedelta(days=1)).strftime("%Y-%m-%d"):
+                mp = y.get("model_prob")
+                lines.append(f"เมื่อวานวัดฝนได้ {y['mm']:.1f} มม." + (f" (โมเดลบอกโอกาสฝนสูงสุด {mp:.0f}%)" if mp is not None else ""))
         if S["temp"] is not None:
             lines.append(f"อุณหภูมิ {S['temp']:.1f}°C")
         if S["vpd"] is not None:

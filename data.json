@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-12T13:29+07:00",
+ "updated_at": "2026-12-12T15:12+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 33.3,
-   "humidity": 70.0,
+   "temp": 31.4,
+   "humidity": 76.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -19,17 +19,17 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 43,
+   "rain": 42,
    "rain_day": 43,
    "rain_models": {
     "ecmwf_ifs025": 80,
     "gfs_seamless": 35,
-    "icon_seamless": 15
+    "icon_seamless": 10
    },
-   "hour_prob": 32,
-   "vpd": 1.53,
-   "vpd_level": "สูง ระวังการสูญเสียน้ำ",
-   "vpd_tone": "warn"
+   "hour_prob": 41,
+   "vpd": 1.1,
+   "vpd_level": "ค่อนข้างเหมาะสม",
+   "vpd_tone": "ok"
   },
   {
    "id": "kamphaengphet",
@@ -37,8 +37,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 33.9,
-   "humidity": 66.0,
+   "temp": 34.5,
+   "humidity": 61.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -47,17 +47,17 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 7,
+   "rain": 3,
    "rain_day": 14,
    "rain_models": {
-    "ecmwf_ifs025": 18,
+    "ecmwf_ifs025": 6,
     "gfs_seamless": 0,
     "icon_seamless": 3
    },
-   "hour_prob": 6,
-   "vpd": 1.8,
-   "vpd_level": "สูง ระวังการสูญเสียน้ำ",
-   "vpd_tone": "warn"
+   "hour_prob": 2,
+   "vpd": 2.13,
+   "vpd_level": "สูงมาก",
+   "vpd_tone": "high"
   }
  ],
  "plots": [
@@ -82,7 +82,7 @@
   {
    "name": "กำแพงเพชร แปลงหลัง",
    "site": "kamphaengphet",
-   "soil": 59.0,
+   "soil": 57.0,
    "sensors": [
     {
      "channel": 1,
@@ -90,7 +90,7 @@
     },
     {
      "channel": 2,
-     "moisture": 59.0
+     "moisture": 57.0
     }
    ],
    "ec": null,
@@ -104,15 +104,15 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-12T13",
+   "hour": "2026-12-12T15",
    "daily_start": 0.0,
-   "prob": 32,
+   "prob": 41,
    "models": {
-    "ecmwf_ifs025": 59,
-    "gfs_seamless": 23,
-    "icon_seamless": 15
+    "ecmwf_ifs025": 80,
+    "gfs_seamless": 34,
+    "icon_seamless": 10
    },
-   "mm_fc": 0.0,
+   "mm_fc": 0.1,
    "alerted": false,
    "last_note": {
     "time": "2026-12-04T17:28+07:00",
@@ -125,16 +125,16 @@
     "last": null
    },
    "last_daily": 0.0,
-   "last_time": "13:29",
+   "last_time": "15:12",
    "last_date": "2026-12-12",
    "last_rain_day": 43
   },
   "kamphaengphet": {
-   "hour": "2026-12-12T13",
+   "hour": "2026-12-12T15",
    "daily_start": 0.3,
-   "prob": 6,
+   "prob": 2,
    "models": {
-    "ecmwf_ifs025": 18,
+    "ecmwf_ifs025": 6,
     "gfs_seamless": 0,
     "icon_seamless": 0
    },
@@ -150,7 +150,7 @@
     "text": "กำแพงเพชร: โมเดลพลาด: บอกโอกาสฝนชั่วโมงนี้แค่ 2% (คาดฝน ~0.0 มม.)"
    },
    "last_daily": 0.3,
-   "last_time": "13:29",
+   "last_time": "15:12",
    "last_date": "2026-12-12",
    "last_rain_day": 14
   }
@@ -183,41 +183,41 @@
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1797056904",
+      "time": "1797063144",
       "unit": "%",
-      "value": "59"
+      "value": "57"
      },
      "ad": {
-      "time": "1797056904",
+      "time": "1797063144",
       "unit": "",
-      "value": "275"
+      "value": "269"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1797056904",
+      "time": "1797063144",
       "unit": "%",
-      "value": "52"
+      "value": "51"
      },
      "ad": {
-      "time": "1797056904",
+      "time": "1797063144",
       "unit": "",
-      "value": "947"
+      "value": "933"
      },
      "temperature": {
-      "time": "1797056904",
+      "time": "1797063144",
       "unit": "℃",
-      "value": "27.6"
+      "value": "28.1"
      },
      "ec": {
-      "time": "1797056904",
+      "time": "1797063144",
       "unit": "μS/cm",
       "value": "160"
      },
      "ec_ad": {
-      "time": "1797056904",
+      "time": "1797063144",
       "unit": "",
-      "value": "470"
+      "value": "469"
      }
     }
    }

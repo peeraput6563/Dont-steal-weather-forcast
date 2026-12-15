@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-15T14:32+07:00",
+ "updated_at": "2026-12-15T16:36+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,7 +9,7 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 31.6,
+   "temp": 30.6,
    "humidity": 77.0,
    "th_source": "outdoor",
    "rain_gauge": {
@@ -19,15 +19,15 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 93,
+   "rain": 74,
    "rain_day": 96,
    "rain_models": {
-    "ecmwf_ifs025": 99,
-    "gfs_seamless": 93,
-    "icon_seamless": 88
+    "ecmwf_ifs025": 88,
+    "gfs_seamless": 90,
+    "icon_seamless": 43
    },
-   "hour_prob": 91,
-   "vpd": 1.07,
+   "hour_prob": 74,
+   "vpd": 1.01,
    "vpd_level": "ค่อนข้างเหมาะสม",
    "vpd_tone": "ok"
   },
@@ -37,8 +37,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 34.7,
-   "humidity": 58.0,
+   "temp": 32.4,
+   "humidity": 64.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -54,10 +54,10 @@
     "gfs_seamless": 10,
     "icon_seamless": 58
    },
-   "hour_prob": 14,
-   "vpd": 2.32,
-   "vpd_level": "สูงมาก",
-   "vpd_tone": "high"
+   "hour_prob": 29,
+   "vpd": 1.75,
+   "vpd_level": "สูง ระวังการสูญเสียน้ำ",
+   "vpd_tone": "warn"
   }
  ],
  "plots": [
@@ -82,7 +82,7 @@
   {
    "name": "กำแพงเพชร แปลงหลัง",
    "site": "kamphaengphet",
-   "soil": 61.0,
+   "soil": 56.0,
    "sensors": [
     {
      "channel": 1,
@@ -90,7 +90,7 @@
     },
     {
      "channel": 2,
-     "moisture": 61.0
+     "moisture": 56.0
     }
    ],
    "ec": null,
@@ -104,15 +104,15 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-15T14",
+   "hour": "2026-12-15T16",
    "daily_start": 0.0,
-   "prob": 91,
+   "prob": 74,
    "models": {
-    "ecmwf_ifs025": 99,
-    "gfs_seamless": 86,
-    "icon_seamless": 88
+    "ecmwf_ifs025": 88,
+    "gfs_seamless": 90,
+    "icon_seamless": 43
    },
-   "mm_fc": 0.4,
+   "mm_fc": 0.5,
    "alerted": false,
    "last_note": {
     "time": "2026-12-14T20:23+07:00",
@@ -125,7 +125,7 @@
     "last": null
    },
    "last_daily": 0.0,
-   "last_time": "14:32",
+   "last_time": "16:36",
    "last_date": "2026-12-15",
    "last_rain_day": 96,
    "yesterday": {
@@ -135,18 +135,18 @@
    }
   },
   "kamphaengphet": {
-   "hour": "2026-12-15T14",
+   "hour": "2026-12-15T16",
    "daily_start": 0.0,
-   "prob": 14,
+   "prob": 29,
    "models": {
-    "ecmwf_ifs025": 10,
-    "gfs_seamless": 6,
-    "icon_seamless": 25
+    "ecmwf_ifs025": 20,
+    "gfs_seamless": 10,
+    "icon_seamless": 58
    },
-   "mm_fc": 0.0,
+   "mm_fc": 0.6,
    "alerted": false,
    "vpd_alert": {
-    "active": true,
+    "active": false,
     "last": "2026-12-15T12:57+07:00"
    },
    "last_note": {
@@ -155,7 +155,7 @@
     "text": "กำแพงเพชร: โมเดลพลาด: บอกโอกาสฝนชั่วโมงนี้แค่ 2% (คาดฝน ~0.0 มม.)"
    },
    "last_daily": 0.0,
-   "last_time": "14:32",
+   "last_time": "16:36",
    "last_date": "2026-12-15",
    "last_rain_day": 44,
    "yesterday": {
@@ -193,39 +193,39 @@
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1797319884",
+      "time": "1797327384",
       "unit": "%",
-      "value": "61"
+      "value": "56"
      },
      "ad": {
-      "time": "1797319884",
+      "time": "1797327384",
       "unit": "",
-      "value": "281"
+      "value": "266"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1797319884",
+      "time": "1797327384",
       "unit": "%",
-      "value": "36"
+      "value": "35"
      },
      "ad": {
-      "time": "1797319884",
+      "time": "1797327384",
       "unit": "",
-      "value": "715"
+      "value": "700"
      },
      "temperature": {
-      "time": "1797319884",
+      "time": "1797327384",
       "unit": "℃",
-      "value": "28.6"
+      "value": "29.1"
      },
      "ec": {
-      "time": "1797319884",
+      "time": "1797327384",
       "unit": "μS/cm",
       "value": "80"
      },
      "ec_ad": {
-      "time": "1797319884",
+      "time": "1797327384",
       "unit": "",
       "value": "434"
      }

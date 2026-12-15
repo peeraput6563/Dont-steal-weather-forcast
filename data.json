@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-15T16:36+07:00",
+ "updated_at": "2026-12-15T18:10+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 30.6,
-   "humidity": 77.0,
+   "temp": 27.1,
+   "humidity": 93.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -19,17 +19,17 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 74,
+   "rain": 32,
    "rain_day": 96,
    "rain_models": {
-    "ecmwf_ifs025": 88,
-    "gfs_seamless": 90,
-    "icon_seamless": 43
+    "ecmwf_ifs025": 57,
+    "gfs_seamless": 35,
+    "icon_seamless": 3
    },
-   "hour_prob": 74,
-   "vpd": 1.01,
-   "vpd_level": "ค่อนข้างเหมาะสม",
-   "vpd_tone": "ok"
+   "hour_prob": 32,
+   "vpd": 0.25,
+   "vpd_level": "อากาศชื้นมาก",
+   "vpd_tone": "low"
   },
   {
    "id": "kamphaengphet",
@@ -37,8 +37,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 32.4,
-   "humidity": 64.0,
+   "temp": 27.8,
+   "humidity": 79.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -47,17 +47,17 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 34,
-   "rain_day": 44,
+   "rain": 35,
+   "rain_day": 49,
    "rain_models": {
-    "ecmwf_ifs025": 33,
-    "gfs_seamless": 10,
-    "icon_seamless": 58
+    "ecmwf_ifs025": 61,
+    "gfs_seamless": 6,
+    "icon_seamless": 38
    },
-   "hour_prob": 29,
-   "vpd": 1.75,
-   "vpd_level": "สูง ระวังการสูญเสียน้ำ",
-   "vpd_tone": "warn"
+   "hour_prob": 35,
+   "vpd": 0.78,
+   "vpd_level": "แรงดึงน้ำต่ำ",
+   "vpd_tone": "low"
   }
  ],
  "plots": [
@@ -82,7 +82,7 @@
   {
    "name": "กำแพงเพชร แปลงหลัง",
    "site": "kamphaengphet",
-   "soil": 56.0,
+   "soil": 55.0,
    "sensors": [
     {
      "channel": 1,
@@ -90,7 +90,7 @@
     },
     {
      "channel": 2,
-     "moisture": 56.0
+     "moisture": 55.0
     }
    ],
    "ec": null,
@@ -104,15 +104,15 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-15T16",
+   "hour": "2026-12-15T18",
    "daily_start": 0.0,
-   "prob": 74,
+   "prob": 32,
    "models": {
-    "ecmwf_ifs025": 88,
-    "gfs_seamless": 90,
-    "icon_seamless": 43
+    "ecmwf_ifs025": 57,
+    "gfs_seamless": 35,
+    "icon_seamless": 3
    },
-   "mm_fc": 0.5,
+   "mm_fc": 0.0,
    "alerted": false,
    "last_note": {
     "time": "2026-12-14T20:23+07:00",
@@ -125,7 +125,7 @@
     "last": null
    },
    "last_daily": 0.0,
-   "last_time": "16:36",
+   "last_time": "18:10",
    "last_date": "2026-12-15",
    "last_rain_day": 96,
    "yesterday": {
@@ -135,15 +135,15 @@
    }
   },
   "kamphaengphet": {
-   "hour": "2026-12-15T16",
+   "hour": "2026-12-15T18",
    "daily_start": 0.0,
-   "prob": 29,
+   "prob": 35,
    "models": {
-    "ecmwf_ifs025": 20,
-    "gfs_seamless": 10,
-    "icon_seamless": 58
+    "ecmwf_ifs025": 61,
+    "gfs_seamless": 6,
+    "icon_seamless": 38
    },
-   "mm_fc": 0.6,
+   "mm_fc": 0.0,
    "alerted": false,
    "vpd_alert": {
     "active": false,
@@ -155,9 +155,9 @@
     "text": "กำแพงเพชร: โมเดลพลาด: บอกโอกาสฝนชั่วโมงนี้แค่ 2% (คาดฝน ~0.0 มม.)"
    },
    "last_daily": 0.0,
-   "last_time": "16:36",
+   "last_time": "18:10",
    "last_date": "2026-12-15",
-   "last_rain_day": 44,
+   "last_rain_day": 49,
    "yesterday": {
     "date": "2026-12-14",
     "mm": 0.0,
@@ -193,41 +193,41 @@
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1797327384",
+      "time": "1797333024",
       "unit": "%",
-      "value": "56"
+      "value": "55"
      },
      "ad": {
-      "time": "1797327384",
+      "time": "1797333024",
       "unit": "",
-      "value": "266"
+      "value": "261"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1797327384",
+      "time": "1797333024",
       "unit": "%",
-      "value": "35"
+      "value": "34"
      },
      "ad": {
-      "time": "1797327384",
+      "time": "1797333024",
       "unit": "",
-      "value": "700"
+      "value": "686"
      },
      "temperature": {
-      "time": "1797327384",
+      "time": "1797333024",
       "unit": "℃",
-      "value": "29.1"
+      "value": "28.8"
      },
      "ec": {
-      "time": "1797327384",
+      "time": "1797333024",
       "unit": "μS/cm",
       "value": "80"
      },
      "ec_ad": {
-      "time": "1797327384",
+      "time": "1797333024",
       "unit": "",
-      "value": "434"
+      "value": "433"
      }
     }
    }
@@ -235,6 +235,7 @@
  },
  "sent_slots": [
   "2026-12-15-7",
-  "2026-12-15-12"
+  "2026-12-15-12",
+  "2026-12-15-17"
  ]
 }

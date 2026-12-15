@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-16T02:57+07:00",
+ "updated_at": "2026-12-16T03:57+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,7 +9,7 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 24.6,
+   "temp": 24.2,
    "humidity": 99.0,
    "th_source": "outdoor",
    "rain_gauge": {
@@ -26,7 +26,7 @@
     "gfs_seamless": 29,
     "icon_seamless": 30
    },
-   "hour_prob": 7,
+   "hour_prob": 4,
    "vpd": 0.03,
    "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
@@ -37,7 +37,7 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 23.5,
+   "temp": 23.3,
    "humidity": 97.0,
    "th_source": "outdoor",
    "rain_gauge": {
@@ -54,7 +54,7 @@
     "gfs_seamless": 23,
     "icon_seamless": 20
    },
-   "hour_prob": 3,
+   "hour_prob": 6,
    "vpd": 0.09,
    "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
@@ -104,15 +104,15 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-16T02",
+   "hour": "2026-12-16T03",
    "daily_start": 0.0,
-   "prob": 7,
+   "prob": 4,
    "models": {
-    "ecmwf_ifs025": 1,
-    "gfs_seamless": 21,
+    "ecmwf_ifs025": 2,
+    "gfs_seamless": 11,
     "icon_seamless": 0
    },
-   "mm_fc": 0.1,
+   "mm_fc": 0.0,
    "alerted": false,
    "last_note": {
     "time": "2026-12-14T20:23+07:00",
@@ -125,7 +125,7 @@
     "last": null
    },
    "last_daily": 0.0,
-   "last_time": "02:57",
+   "last_time": "03:57",
    "last_date": "2026-12-16",
    "last_rain_day": 46,
    "yesterday": {
@@ -135,11 +135,11 @@
    }
   },
   "kamphaengphet": {
-   "hour": "2026-12-16T02",
+   "hour": "2026-12-16T03",
    "daily_start": 0.0,
-   "prob": 3,
+   "prob": 6,
    "models": {
-    "ecmwf_ifs025": 8,
+    "ecmwf_ifs025": 17,
     "gfs_seamless": 0,
     "icon_seamless": 0
    },
@@ -155,7 +155,7 @@
     "text": "กำแพงเพชร: โมเดลพลาด: บอกโอกาสฝนชั่วโมงนี้แค่ 2% (คาดฝน ~0.0 มม.)"
    },
    "last_daily": 0.0,
-   "last_time": "02:57",
+   "last_time": "03:57",
    "last_date": "2026-12-16",
    "last_rain_day": 27,
    "yesterday": {
@@ -193,39 +193,39 @@
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1797364584",
+      "time": "1797368184",
       "unit": "%",
       "value": "52"
      },
      "ad": {
-      "time": "1797364584",
+      "time": "1797368184",
       "unit": "",
-      "value": "250"
+      "value": "249"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1797364584",
+      "time": "1797368184",
       "unit": "%",
       "value": "34"
      },
      "ad": {
-      "time": "1797364584",
+      "time": "1797368184",
       "unit": "",
       "value": "686"
      },
      "temperature": {
-      "time": "1797364584",
+      "time": "1797368184",
       "unit": "℃",
-      "value": "27.0"
+      "value": "26.8"
      },
      "ec": {
-      "time": "1797364584",
+      "time": "1797368184",
       "unit": "μS/cm",
       "value": "80"
      },
      "ec_ad": {
-      "time": "1797364584",
+      "time": "1797368184",
       "unit": "",
       "value": "430"
      }

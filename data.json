@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-16T09:48+07:00",
+ "updated_at": "2026-12-16T10:26+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 29.9,
-   "humidity": 87.0,
+   "temp": 30.3,
+   "humidity": 86.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -19,15 +19,15 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 44,
-   "rain_day": 44,
+   "rain": 48,
+   "rain_day": 48,
    "rain_models": {
-    "ecmwf_ifs025": 67,
+    "ecmwf_ifs025": 78,
     "gfs_seamless": 35,
     "icon_seamless": 30
    },
-   "hour_prob": 2,
-   "vpd": 0.55,
+   "hour_prob": 9,
+   "vpd": 0.6,
    "vpd_level": "แรงดึงน้ำต่ำ",
    "vpd_tone": "low"
   },
@@ -37,8 +37,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 30.0,
-   "humidity": 89.0,
+   "temp": 28.9,
+   "humidity": 82.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -47,15 +47,15 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 38,
-   "rain_day": 38,
+   "rain": 44,
+   "rain_day": 45,
    "rain_models": {
-    "ecmwf_ifs025": 43,
+    "ecmwf_ifs025": 59,
     "gfs_seamless": 52,
     "icon_seamless": 20
    },
-   "hour_prob": 14,
-   "vpd": 0.47,
+   "hour_prob": 20,
+   "vpd": 0.72,
    "vpd_level": "แรงดึงน้ำต่ำ",
    "vpd_tone": "low"
   }
@@ -104,13 +104,13 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-16T09",
+   "hour": "2026-12-16T10",
    "daily_start": 0.3,
-   "prob": 2,
+   "prob": 9,
    "models": {
     "ecmwf_ifs025": 0,
     "gfs_seamless": 0,
-    "icon_seamless": 5
+    "icon_seamless": 28
    },
    "mm_fc": 0.1,
    "alerted": false,
@@ -125,9 +125,9 @@
     "last": null
    },
    "last_daily": 0.3,
-   "last_time": "09:48",
+   "last_time": "10:26",
    "last_date": "2026-12-16",
-   "last_rain_day": 44,
+   "last_rain_day": 48,
    "yesterday": {
     "date": "2026-12-15",
     "mm": 0.0,
@@ -135,11 +135,11 @@
    }
   },
   "kamphaengphet": {
-   "hour": "2026-12-16T09",
+   "hour": "2026-12-16T10",
    "daily_start": 0.0,
-   "prob": 14,
+   "prob": 20,
    "models": {
-    "ecmwf_ifs025": 41,
+    "ecmwf_ifs025": 59,
     "gfs_seamless": 0,
     "icon_seamless": 0
    },
@@ -155,9 +155,9 @@
     "text": "กำแพงเพชร: โมเดลพลาด: บอกโอกาสฝนชั่วโมงนี้แค่ 2% (คาดฝน ~0.0 มม.)"
    },
    "last_daily": 0.0,
-   "last_time": "09:48",
+   "last_time": "10:26",
    "last_date": "2026-12-16",
-   "last_rain_day": 38,
+   "last_rain_day": 45,
    "yesterday": {
     "date": "2026-12-15",
     "mm": 0.0,
@@ -193,39 +193,39 @@
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1797389304",
+      "time": "1797391524",
       "unit": "%",
       "value": "50"
      },
      "ad": {
-      "time": "1797389304",
+      "time": "1797391524",
       "unit": "",
-      "value": "244"
+      "value": "242"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1797389304",
+      "time": "1797391524",
       "unit": "%",
       "value": "34"
      },
      "ad": {
-      "time": "1797389304",
+      "time": "1797391524",
       "unit": "",
       "value": "686"
      },
      "temperature": {
-      "time": "1797389304",
+      "time": "1797391524",
       "unit": "℃",
-      "value": "27.2"
+      "value": "27.3"
      },
      "ec": {
-      "time": "1797389304",
+      "time": "1797391524",
       "unit": "μS/cm",
       "value": "80"
      },
      "ec_ad": {
-      "time": "1797389304",
+      "time": "1797391524",
       "unit": "",
       "value": "431"
      }

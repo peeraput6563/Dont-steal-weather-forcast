@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-16T11:06+07:00",
+ "updated_at": "2026-12-16T11:45+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 29.8,
-   "humidity": 85.0,
+   "temp": 30.7,
+   "humidity": 83.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -27,7 +27,7 @@
     "icon_seamless": 38
    },
    "hour_prob": 20,
-   "vpd": 0.63,
+   "vpd": 0.75,
    "vpd_level": "แรงดึงน้ำต่ำ",
    "vpd_tone": "low"
   },
@@ -37,8 +37,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 31.6,
-   "humidity": 76.0,
+   "temp": 32.3,
+   "humidity": 70.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -55,9 +55,9 @@
     "icon_seamless": 18
    },
    "hour_prob": 15,
-   "vpd": 1.12,
-   "vpd_level": "ค่อนข้างเหมาะสม",
-   "vpd_tone": "ok"
+   "vpd": 1.45,
+   "vpd_level": "เริ่มแห้ง",
+   "vpd_tone": "warn"
   }
  ],
  "plots": [
@@ -125,7 +125,7 @@
     "last": null
    },
    "last_daily": 0.3,
-   "last_time": "11:06",
+   "last_time": "11:45",
    "last_date": "2026-12-16",
    "last_rain_day": 50,
    "yesterday": {
@@ -155,7 +155,7 @@
     "text": "กำแพงเพชร: โมเดลพลาด: บอกโอกาสฝนชั่วโมงนี้แค่ 2% (คาดฝน ~0.0 มม.)"
    },
    "last_daily": 0.0,
-   "last_time": "11:06",
+   "last_time": "11:45",
    "last_date": "2026-12-16",
    "last_rain_day": 44,
    "yesterday": {
@@ -193,41 +193,41 @@
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1797393924",
+      "time": "1797396264",
       "unit": "%",
       "value": "49"
      },
      "ad": {
-      "time": "1797393924",
+      "time": "1797396264",
       "unit": "",
-      "value": "241"
+      "value": "239"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1797393924",
+      "time": "1797396264",
       "unit": "%",
-      "value": "34"
+      "value": "33"
      },
      "ad": {
-      "time": "1797393924",
+      "time": "1797396264",
       "unit": "",
-      "value": "686"
+      "value": "671"
      },
      "temperature": {
-      "time": "1797393924",
+      "time": "1797396264",
       "unit": "℃",
-      "value": "27.6"
+      "value": "27.9"
      },
      "ec": {
-      "time": "1797393924",
+      "time": "1797396264",
       "unit": "μS/cm",
       "value": "80"
      },
      "ec_ad": {
-      "time": "1797393924",
+      "time": "1797396264",
       "unit": "",
-      "value": "431"
+      "value": "432"
      }
     }
    }

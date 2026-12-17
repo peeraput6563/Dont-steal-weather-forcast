@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-17T13:42+07:00",
+ "updated_at": "2026-12-17T20:46+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 32.5,
-   "humidity": 75.0,
+   "temp": 26.3,
+   "humidity": 99.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -19,17 +19,17 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 47,
-   "rain_day": 47,
+   "rain": 8,
+   "rain_day": 44,
    "rain_models": {
-    "ecmwf_ifs025": 80,
-    "gfs_seamless": 51,
+    "ecmwf_ifs025": 0,
+    "gfs_seamless": 13,
     "icon_seamless": 10
    },
-   "hour_prob": 42,
-   "vpd": 1.22,
-   "vpd_level": "เริ่มแห้ง",
-   "vpd_tone": "warn"
+   "hour_prob": 6,
+   "vpd": 0.03,
+   "vpd_level": "อากาศชื้นมาก",
+   "vpd_tone": "low"
   },
   {
    "id": "kamphaengphet",
@@ -37,27 +37,22 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 34.8,
-   "humidity": 58.0,
-   "th_source": "outdoor",
-   "rain_gauge": {
-    "source": "rainfall",
-    "daily": 0.0,
-    "rate": 0.0,
-    "hour_mm": 0.0
-   },
+   "temp": 26.8,
+   "humidity": 79.0,
+   "th_source": "indoor",
+   "rain_gauge": null,
    "vpd_alert": false,
-   "rain": 12,
-   "rain_day": 24,
+   "rain": 2,
+   "rain_day": 14,
    "rain_models": {
-    "ecmwf_ifs025": 35,
+    "ecmwf_ifs025": 6,
     "gfs_seamless": 0,
     "icon_seamless": 0
    },
-   "hour_prob": 10,
-   "vpd": 2.34,
-   "vpd_level": "สูงมาก",
-   "vpd_tone": "high"
+   "hour_prob": 2,
+   "vpd": 0.74,
+   "vpd_level": "แรงดึงน้ำต่ำ",
+   "vpd_tone": "low"
   }
  ],
  "plots": [
@@ -82,7 +77,7 @@
   {
    "name": "กำแพงเพชร แปลงหลัง",
    "site": "kamphaengphet",
-   "soil": 52.0,
+   "soil": 47.0,
    "sensors": [
     {
      "channel": 1,
@@ -90,7 +85,7 @@
     },
     {
      "channel": 2,
-     "moisture": 52.0
+     "moisture": 47.0
     }
    ],
    "ec": null,
@@ -98,21 +93,21 @@
    "soil_temp": null,
    "water_below": 50,
    "skip_above": 65,
-   "status": "ok",
-   "text": "ยังไม่ต้องรดน้ำ"
+   "status": "water",
+   "text": "ควรรดน้ำ"
   }
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-17T13",
+   "hour": "2026-12-17T20",
    "daily_start": 0.0,
-   "prob": 42,
+   "prob": 6,
    "models": {
-    "ecmwf_ifs025": 80,
-    "gfs_seamless": 45,
-    "icon_seamless": 0
+    "ecmwf_ifs025": 0,
+    "gfs_seamless": 13,
+    "icon_seamless": 5
    },
-   "mm_fc": 0.1,
+   "mm_fc": 0.0,
    "alerted": false,
    "last_note": {
     "time": "2026-12-16T04:58+07:00",
@@ -125,9 +120,9 @@
     "last": null
    },
    "last_daily": 0.0,
-   "last_time": "13:42",
+   "last_time": "20:46",
    "last_date": "2026-12-17",
-   "last_rain_day": 47,
+   "last_rain_day": 44,
    "yesterday": {
     "date": "2026-12-16",
     "mm": 0.3,
@@ -182,52 +177,48 @@
    "keys": [
     "battery",
     "indoor",
-    "outdoor",
     "pressure",
-    "rainfall",
     "soil_ch2",
-    "soil_moisture_ec_ch1",
-    "solar_and_uvi",
-    "wind"
+    "soil_moisture_ec_ch1"
    ],
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1797489744",
+      "time": "1797515184",
       "unit": "%",
-      "value": "52"
+      "value": "47"
      },
      "ad": {
-      "time": "1797489744",
+      "time": "1797515184",
       "unit": "",
-      "value": "249"
+      "value": "231"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1797489744",
+      "time": "1797515184",
       "unit": "%",
-      "value": "36"
+      "value": "34"
      },
      "ad": {
-      "time": "1797489744",
+      "time": "1797515184",
       "unit": "",
-      "value": "715"
+      "value": "686"
      },
      "temperature": {
-      "time": "1797489744",
+      "time": "1797515184",
       "unit": "℃",
-      "value": "28.0"
+      "value": "27.8"
      },
      "ec": {
-      "time": "1797489744",
+      "time": "1797515184",
       "unit": "μS/cm",
-      "value": "80"
+      "value": "70"
      },
      "ec_ad": {
-      "time": "1797489744",
+      "time": "1797515184",
       "unit": "",
-      "value": "431"
+      "value": "429"
      }
     }
    }

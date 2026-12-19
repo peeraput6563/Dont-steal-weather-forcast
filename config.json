@@ -16,7 +16,7 @@
   "rain_min_mm": 0.2,
   "low_prob": 30,
   "models": ["ecmwf_ifs025", "gfs_seamless", "icon_seamless", "jma_seamless"],
-  "alert_hours": [7, 12, 17],
+  "alert_hours": [7,10,13,16,19],
   "sites": [
     {
       "id": "chumphon",

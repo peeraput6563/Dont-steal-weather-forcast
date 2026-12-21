@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-21T09:43+07:00",
+ "updated_at": "2026-12-21T16:40+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 28.5,
-   "humidity": 88.0,
+   "temp": 27.7,
+   "humidity": 83.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -19,15 +19,15 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 48,
-   "rain_day": 48,
+   "rain": 54,
+   "rain_day": 67,
    "rain_models": {
-    "ecmwf_ifs025": 100,
-    "gfs_seamless": 16,
-    "icon_seamless": 28
+    "ecmwf_ifs025": 96,
+    "gfs_seamless": 42,
+    "icon_seamless": 23
    },
-   "hour_prob": 12,
-   "vpd": 0.47,
+   "hour_prob": 54,
+   "vpd": 0.63,
    "vpd_level": "แรงดึงน้ำต่ำ",
    "vpd_tone": "low"
   },
@@ -37,8 +37,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 24.3,
-   "humidity": 67.0,
+   "temp": 27.2,
+   "humidity": 59.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -55,9 +55,9 @@
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 1.0,
-   "vpd_level": "ค่อนข้างเหมาะสม",
-   "vpd_tone": "ok"
+   "vpd": 1.48,
+   "vpd_level": "เริ่มแห้ง",
+   "vpd_tone": "warn"
   }
  ],
  "plots": [
@@ -82,7 +82,7 @@
   {
    "name": "กำแพงเพชร แปลงหลัง",
    "site": "kamphaengphet",
-   "soil": 53.0,
+   "soil": 47.0,
    "sensors": [
     {
      "channel": 1,
@@ -90,7 +90,7 @@
     },
     {
      "channel": 2,
-     "moisture": 53.0
+     "moisture": 47.0
     }
    ],
    "ec": null,
@@ -98,21 +98,21 @@
    "soil_temp": null,
    "water_below": 50,
    "skip_above": 65,
-   "status": "ok",
-   "text": "ยังไม่ต้องรดน้ำ"
+   "status": "water",
+   "text": "ควรรดน้ำ"
   }
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-21T09",
+   "hour": "2026-12-21T16",
    "daily_start": 0.0,
-   "prob": 12,
+   "prob": 54,
    "models": {
-    "ecmwf_ifs025": 11,
-    "gfs_seamless": 0,
-    "icon_seamless": 25
+    "ecmwf_ifs025": 96,
+    "gfs_seamless": 42,
+    "icon_seamless": 23
    },
-   "mm_fc": 0.0,
+   "mm_fc": 0.1,
    "alerted": false,
    "last_note": {
     "time": "2026-12-19T19:09+07:00",
@@ -125,9 +125,9 @@
     "last": null
    },
    "last_daily": 0.0,
-   "last_time": "09:43",
+   "last_time": "16:40",
    "last_date": "2026-12-21",
-   "last_rain_day": 48,
+   "last_rain_day": 67,
    "yesterday": {
     "date": "2026-12-20",
     "mm": 0.0,
@@ -135,7 +135,7 @@
    }
   },
   "kamphaengphet": {
-   "hour": "2026-12-21T09",
+   "hour": "2026-12-21T16",
    "daily_start": 0.0,
    "prob": 0,
    "models": {
@@ -155,7 +155,7 @@
     "text": "กำแพงเพชร: ตรงกับโมเดล: บอกโอกาสฝน 44% (คาดฝน ~0.2 มม.)"
    },
    "last_daily": 0.0,
-   "last_time": "09:43",
+   "last_time": "16:40",
    "last_date": "2026-12-21",
    "last_rain_day": 21,
    "yesterday": {
@@ -193,45 +193,47 @@
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1797820984",
+      "time": "1797846004",
       "unit": "%",
-      "value": "53"
+      "value": "47"
      },
      "ad": {
-      "time": "1797820984",
+      "time": "1797846004",
       "unit": "",
-      "value": "254"
+      "value": "234"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1797820984",
+      "time": "1797846004",
       "unit": "%",
-      "value": "42"
+      "value": "38"
      },
      "ad": {
-      "time": "1797820984",
+      "time": "1797846004",
       "unit": "",
-      "value": "802"
+      "value": "744"
      },
      "temperature": {
-      "time": "1797820984",
+      "time": "1797846004",
       "unit": "℃",
-      "value": "25.8"
+      "value": "26.7"
      },
      "ec": {
-      "time": "1797820984",
+      "time": "1797846004",
       "unit": "μS/cm",
-      "value": "110"
+      "value": "100"
      },
      "ec_ad": {
-      "time": "1797820984",
+      "time": "1797846004",
       "unit": "",
-      "value": "445"
+      "value": "439"
      }
     }
    }
   }
  },
- "sent_slots": []
+ "sent_slots": [
+  "2026-12-21-16"
+ ]
 }

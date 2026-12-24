@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-25T00:49+07:00",
+ "updated_at": "2026-12-25T05:13+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,7 +9,7 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 21.7,
+   "temp": 21.5,
    "humidity": 99.0,
    "th_source": "outdoor",
    "rain_gauge": {
@@ -37,8 +37,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 20.6,
-   "humidity": 84.0,
+   "temp": 19.7,
+   "humidity": 87.0,
    "th_source": "indoor",
    "rain_gauge": null,
    "vpd_alert": false,
@@ -50,7 +50,7 @@
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 0.39,
+   "vpd": 0.3,
    "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
   }
@@ -99,7 +99,7 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-25T00",
+   "hour": "2026-12-25T05",
    "daily_start": 0.0,
    "prob": 0,
    "models": {
@@ -107,7 +107,7 @@
     "gfs_seamless": 0,
     "icon_seamless": 0
    },
-   "mm_fc": -0.0,
+   "mm_fc": 0.0,
    "alerted": false,
    "last_note": {
     "time": "2026-12-24T06:56+07:00",
@@ -120,7 +120,7 @@
     "last": null
    },
    "last_daily": 0.0,
-   "last_time": "00:49",
+   "last_time": "05:13",
    "last_date": "2026-12-25",
    "last_rain_day": 13,
    "yesterday": {

@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-25T09:32+07:00",
+ "updated_at": "2026-12-25T16:23+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 27.9,
-   "humidity": 72.0,
+   "temp": 30.8,
+   "humidity": 64.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -19,17 +19,17 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 12,
-   "rain_day": 12,
+   "rain": 15,
+   "rain_day": 15,
    "rain_models": {
-    "ecmwf_ifs025": 24,
-    "gfs_seamless": 3,
-    "icon_seamless": 10
+    "ecmwf_ifs025": 29,
+    "gfs_seamless": 0,
+    "icon_seamless": 15
    },
-   "hour_prob": 0,
-   "vpd": 1.05,
-   "vpd_level": "ค่อนข้างเหมาะสม",
-   "vpd_tone": "ok"
+   "hour_prob": 15,
+   "vpd": 1.6,
+   "vpd_level": "สูง ระวังการสูญเสียน้ำ",
+   "vpd_tone": "warn"
   },
   {
    "id": "kamphaengphet",
@@ -37,11 +37,11 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 26.1,
-   "humidity": 74.0,
+   "temp": 31.6,
+   "humidity": 44.0,
    "th_source": "indoor",
    "rain_gauge": null,
-   "vpd_alert": false,
+   "vpd_alert": true,
    "rain": 0,
    "rain_day": 0,
    "rain_models": {
@@ -50,9 +50,9 @@
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 0.88,
-   "vpd_level": "ค่อนข้างเหมาะสม",
-   "vpd_tone": "ok"
+   "vpd": 2.6,
+   "vpd_level": "เสี่ยงต่อความเครียดจากบรรยากาศ",
+   "vpd_tone": "alert"
   }
  ],
  "plots": [
@@ -99,13 +99,13 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-25T09",
+   "hour": "2026-12-25T16",
    "daily_start": 0.0,
-   "prob": 0,
+   "prob": 15,
    "models": {
-    "ecmwf_ifs025": 0,
+    "ecmwf_ifs025": 29,
     "gfs_seamless": 0,
-    "icon_seamless": 0
+    "icon_seamless": 15
    },
    "mm_fc": 0.0,
    "alerted": false,
@@ -120,9 +120,9 @@
     "last": null
    },
    "last_daily": 0.0,
-   "last_time": "09:32",
+   "last_time": "16:23",
    "last_date": "2026-12-25",
-   "last_rain_day": 12,
+   "last_rain_day": 15,
    "yesterday": {
     "date": "2026-12-24",
     "mm": 0.3,
@@ -141,8 +141,8 @@
    "mm_fc": 0.0,
    "alerted": false,
    "vpd_alert": {
-    "active": false,
-    "last": "2026-12-15T12:57+07:00"
+    "active": true,
+    "last": "2026-12-25T16:23+07:00"
    },
    "last_note": {
     "time": "2026-12-20T08:28+07:00",
@@ -181,5 +181,7 @@
    "soil": {}
   }
  },
- "sent_slots": []
+ "sent_slots": [
+  "2026-12-25-16"
+ ]
 }

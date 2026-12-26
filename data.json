@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-26T21:27+07:00",
+ "updated_at": "2026-12-27T01:58+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,24 +9,24 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 23.5,
+   "temp": 22.1,
    "humidity": 99.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
-    "daily": 4.6,
+    "daily": 0.0,
     "rate": 0.0,
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 2,
-   "rain_day": 66,
+   "rain": 0,
+   "rain_day": 0,
    "rain_models": {
-    "ecmwf_ifs025": 4,
+    "ecmwf_ifs025": 0,
     "gfs_seamless": 0,
-    "icon_seamless": 3
+    "icon_seamless": 0
    },
-   "hour_prob": 2,
+   "hour_prob": 0,
    "vpd": 0.03,
    "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
@@ -37,22 +37,22 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 24.1,
-   "humidity": 79.0,
+   "temp": 23.8,
+   "humidity": 72.0,
    "th_source": "indoor",
    "rain_gauge": null,
    "vpd_alert": false,
    "rain": 13,
-   "rain_day": 37,
+   "rain_day": 13,
    "rain_models": {
-    "ecmwf_ifs025": 5,
+    "ecmwf_ifs025": 0,
     "gfs_seamless": 0,
-    "icon_seamless": 33
+    "icon_seamless": 38
    },
-   "hour_prob": 12,
-   "vpd": 0.63,
-   "vpd_level": "แรงดึงน้ำต่ำ",
-   "vpd_tone": "low"
+   "hour_prob": 13,
+   "vpd": 0.83,
+   "vpd_level": "ค่อนข้างเหมาะสม",
+   "vpd_tone": "ok"
   }
  ],
  "plots": [
@@ -99,13 +99,13 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-26T21",
-   "daily_start": 4.6,
-   "prob": 2,
+   "hour": "2026-12-27T01",
+   "daily_start": 0.0,
+   "prob": 0,
    "models": {
-    "ecmwf_ifs025": 3,
+    "ecmwf_ifs025": 0,
     "gfs_seamless": 0,
-    "icon_seamless": 3
+    "icon_seamless": 0
    },
    "mm_fc": 0.0,
    "alerted": false,
@@ -119,14 +119,14 @@
     "active": false,
     "last": null
    },
-   "last_daily": 4.6,
-   "last_time": "21:27",
-   "last_date": "2026-12-26",
-   "last_rain_day": 66,
+   "last_daily": 0.0,
+   "last_time": "01:58",
+   "last_date": "2026-12-27",
+   "last_rain_day": 0,
    "yesterday": {
-    "date": "2026-12-25",
-    "mm": 0.0,
-    "model_prob": 21
+    "date": "2026-12-26",
+    "mm": 4.6,
+    "model_prob": 66
    }
   },
   "kamphaengphet": {

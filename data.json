@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-26T14:48+07:00",
+ "updated_at": "2026-12-26T21:27+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 28.9,
-   "humidity": 82.0,
+   "temp": 23.5,
+   "humidity": 99.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -19,16 +19,16 @@
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 55,
-   "rain_day": 68,
+   "rain": 2,
+   "rain_day": 66,
    "rain_models": {
-    "ecmwf_ifs025": 100,
-    "gfs_seamless": 51,
-    "icon_seamless": 13
+    "ecmwf_ifs025": 4,
+    "gfs_seamless": 0,
+    "icon_seamless": 3
    },
-   "hour_prob": 55,
-   "vpd": 0.72,
-   "vpd_level": "แรงดึงน้ำต่ำ",
+   "hour_prob": 2,
+   "vpd": 0.03,
+   "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
   },
   {
@@ -37,22 +37,22 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 30.6,
-   "humidity": 56.0,
+   "temp": 24.1,
+   "humidity": 79.0,
    "th_source": "indoor",
    "rain_gauge": null,
    "vpd_alert": false,
-   "rain": 25,
-   "rain_day": 25,
+   "rain": 13,
+   "rain_day": 37,
    "rain_models": {
-    "ecmwf_ifs025": 41,
+    "ecmwf_ifs025": 5,
     "gfs_seamless": 0,
     "icon_seamless": 33
    },
    "hour_prob": 12,
-   "vpd": 1.93,
-   "vpd_level": "สูง ระวังการสูญเสียน้ำ",
-   "vpd_tone": "warn"
+   "vpd": 0.63,
+   "vpd_level": "แรงดึงน้ำต่ำ",
+   "vpd_tone": "low"
   }
  ],
  "plots": [
@@ -99,15 +99,15 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-26T14",
+   "hour": "2026-12-26T21",
    "daily_start": 4.6,
-   "prob": 55,
+   "prob": 2,
    "models": {
-    "ecmwf_ifs025": 100,
-    "gfs_seamless": 51,
-    "icon_seamless": 13
+    "ecmwf_ifs025": 3,
+    "gfs_seamless": 0,
+    "icon_seamless": 3
    },
-   "mm_fc": 0.7,
+   "mm_fc": 0.0,
    "alerted": false,
    "last_note": {
     "time": "2026-12-26T14:48+07:00",
@@ -120,9 +120,9 @@
     "last": null
    },
    "last_daily": 4.6,
-   "last_time": "14:48",
+   "last_time": "21:27",
    "last_date": "2026-12-26",
-   "last_rain_day": 68,
+   "last_rain_day": 66,
    "yesterday": {
     "date": "2026-12-25",
     "mm": 0.0,

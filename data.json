@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-26T08:39+07:00",
+ "updated_at": "2026-12-26T14:48+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,26 +9,26 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 23.6,
-   "humidity": 99.0,
+   "temp": 28.9,
+   "humidity": 82.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
-    "daily": 0.0,
+    "daily": 4.6,
     "rate": 0.0,
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 57,
-   "rain_day": 57,
+   "rain": 55,
+   "rain_day": 68,
    "rain_models": {
-    "ecmwf_ifs025": 99,
-    "gfs_seamless": 39,
-    "icon_seamless": 33
+    "ecmwf_ifs025": 100,
+    "gfs_seamless": 51,
+    "icon_seamless": 13
    },
-   "hour_prob": 11,
-   "vpd": 0.03,
-   "vpd_level": "อากาศชื้นมาก",
+   "hour_prob": 55,
+   "vpd": 0.72,
+   "vpd_level": "แรงดึงน้ำต่ำ",
    "vpd_tone": "low"
   },
   {
@@ -37,22 +37,22 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 24.6,
-   "humidity": 78.0,
+   "temp": 30.6,
+   "humidity": 56.0,
    "th_source": "indoor",
    "rain_gauge": null,
    "vpd_alert": false,
-   "rain": 16,
-   "rain_day": 16,
+   "rain": 25,
+   "rain_day": 25,
    "rain_models": {
-    "ecmwf_ifs025": 8,
+    "ecmwf_ifs025": 41,
     "gfs_seamless": 0,
-    "icon_seamless": 40
+    "icon_seamless": 33
    },
-   "hour_prob": 0,
-   "vpd": 0.68,
-   "vpd_level": "แรงดึงน้ำต่ำ",
-   "vpd_tone": "low"
+   "hour_prob": 12,
+   "vpd": 1.93,
+   "vpd_level": "สูง ระวังการสูญเสียน้ำ",
+   "vpd_tone": "warn"
   }
  ],
  "plots": [
@@ -99,30 +99,30 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-26T08",
-   "daily_start": 0.0,
-   "prob": 11,
+   "hour": "2026-12-26T14",
+   "daily_start": 4.6,
+   "prob": 55,
    "models": {
-    "ecmwf_ifs025": 20,
-    "gfs_seamless": 0,
+    "ecmwf_ifs025": 100,
+    "gfs_seamless": 51,
     "icon_seamless": 13
    },
-   "mm_fc": 0.6,
+   "mm_fc": 0.7,
    "alerted": false,
    "last_note": {
-    "time": "2026-12-24T06:56+07:00",
+    "time": "2026-12-26T14:48+07:00",
     "kind": "miss",
-    "text": "แก่งกะอิ ชุมพร: โมเดลพลาด: บอกโอกาสฝนแค่ 0% (คาดฝน ~0.0 มม.)"
+    "text": "แก่งกะอิ ชุมพร: โมเดลพลาด: บอกโอกาสฝนแค่ 11% (คาดฝน ~0.6 มม.)"
    },
    "last_false_alarm": "2026-12-04T17:28+07:00",
    "vpd_alert": {
     "active": false,
     "last": null
    },
-   "last_daily": 0.0,
-   "last_time": "08:39",
+   "last_daily": 4.6,
+   "last_time": "14:48",
    "last_date": "2026-12-26",
-   "last_rain_day": 57,
+   "last_rain_day": 68,
    "yesterday": {
     "date": "2026-12-25",
     "mm": 0.0,

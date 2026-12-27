@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-27T21:51+07:00",
+ "updated_at": "2026-12-28T02:13+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,25 +9,25 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 20.5,
-   "humidity": 98.0,
+   "temp": 19.3,
+   "humidity": 99.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
-    "daily": 0.2,
+    "daily": 0.0,
     "rate": 0.0,
     "hour_mm": 0.0
    },
    "vpd_alert": false,
    "rain": 0,
-   "rain_day": 1,
+   "rain_day": 0,
    "rain_models": {
     "ecmwf_ifs025": 0,
     "gfs_seamless": 0,
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 0.05,
+   "vpd": 0.02,
    "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
   },
@@ -37,21 +37,21 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 19.4,
-   "humidity": 80.0,
+   "temp": 18.1,
+   "humidity": 85.0,
    "th_source": "indoor",
    "rain_gauge": null,
    "vpd_alert": false,
    "rain": 0,
-   "rain_day": 13,
+   "rain_day": 0,
    "rain_models": {
     "ecmwf_ifs025": 0,
     "gfs_seamless": 0,
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 0.45,
-   "vpd_level": "แรงดึงน้ำต่ำ",
+   "vpd": 0.31,
+   "vpd_level": "อากาศชื้นมาก",
    "vpd_tone": "low"
   }
  ],
@@ -99,8 +99,8 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-27T21",
-   "daily_start": 0.2,
+   "hour": "2026-12-28T02",
+   "daily_start": 0.0,
    "prob": 0,
    "models": {
     "ecmwf_ifs025": 0,
@@ -119,14 +119,14 @@
     "active": false,
     "last": null
    },
-   "last_daily": 0.2,
-   "last_time": "21:51",
-   "last_date": "2026-12-27",
-   "last_rain_day": 1,
+   "last_daily": 0.0,
+   "last_time": "02:13",
+   "last_date": "2026-12-28",
+   "last_rain_day": 0,
    "yesterday": {
-    "date": "2026-12-26",
-    "mm": 4.6,
-    "model_prob": 66
+    "date": "2026-12-27",
+    "mm": 0.2,
+    "model_prob": 1
    }
   },
   "kamphaengphet": {

@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-28T17:01+07:00",
+ "updated_at": "2026-12-29T03:41+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 28.1,
-   "humidity": 67.0,
+   "temp": 19.0,
+   "humidity": 99.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -27,9 +27,9 @@
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 1.25,
-   "vpd_level": "เริ่มแห้ง",
-   "vpd_tone": "warn"
+   "vpd": 0.02,
+   "vpd_level": "อากาศชื้นมาก",
+   "vpd_tone": "low"
   },
   {
    "id": "kamphaengphet",
@@ -37,8 +37,8 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 26.1,
-   "humidity": 53.0,
+   "temp": 16.0,
+   "humidity": 84.0,
    "th_source": "indoor",
    "rain_gauge": null,
    "vpd_alert": false,
@@ -50,9 +50,9 @@
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 1.59,
-   "vpd_level": "สูง ระวังการสูญเสียน้ำ",
-   "vpd_tone": "warn"
+   "vpd": 0.29,
+   "vpd_level": "อากาศชื้นมาก",
+   "vpd_tone": "low"
   }
  ],
  "plots": [
@@ -99,7 +99,7 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-28T17",
+   "hour": "2026-12-29T03",
    "daily_start": 0.0,
    "prob": 0,
    "models": {
@@ -120,13 +120,13 @@
     "last": null
    },
    "last_daily": 0.0,
-   "last_time": "17:01",
-   "last_date": "2026-12-28",
+   "last_time": "03:41",
+   "last_date": "2026-12-29",
    "last_rain_day": 0,
    "yesterday": {
-    "date": "2026-12-27",
-    "mm": 0.2,
-    "model_prob": 1
+    "date": "2026-12-28",
+    "mm": 0.0,
+    "model_prob": 0
    }
   },
   "kamphaengphet": {
@@ -181,7 +181,5 @@
    "soil": {}
   }
  },
- "sent_slots": [
-  "2026-12-28-16"
- ]
+ "sent_slots": []
 }

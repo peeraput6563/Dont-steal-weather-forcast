@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2026-12-30T06:45+07:00",
+ "updated_at": "2026-12-30T10:44+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,8 +9,8 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 18.6,
-   "humidity": 99.0,
+   "temp": 30.1,
+   "humidity": 65.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
@@ -27,9 +27,9 @@
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 0.02,
-   "vpd_level": "อากาศชื้นมาก",
-   "vpd_tone": "low"
+   "vpd": 1.49,
+   "vpd_level": "เริ่มแห้ง",
+   "vpd_tone": "warn"
   },
   {
    "id": "kamphaengphet",
@@ -37,11 +37,11 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 14.9,
-   "humidity": 85.0,
+   "temp": 31.3,
+   "humidity": 41.0,
    "th_source": "indoor",
    "rain_gauge": null,
-   "vpd_alert": false,
+   "vpd_alert": true,
    "rain": 0,
    "rain_day": 0,
    "rain_models": {
@@ -50,9 +50,9 @@
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 0.25,
-   "vpd_level": "อากาศชื้นมาก",
-   "vpd_tone": "low"
+   "vpd": 2.7,
+   "vpd_level": "เสี่ยงต่อความเครียดจากบรรยากาศ",
+   "vpd_tone": "alert"
   }
  ],
  "plots": [
@@ -99,7 +99,7 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2026-12-30T06",
+   "hour": "2026-12-30T10",
    "daily_start": 0.0,
    "prob": 0,
    "models": {
@@ -120,7 +120,7 @@
     "last": null
    },
    "last_daily": 0.0,
-   "last_time": "06:45",
+   "last_time": "10:44",
    "last_date": "2026-12-30",
    "last_rain_day": 0,
    "yesterday": {
@@ -141,8 +141,8 @@
    "mm_fc": 0.0,
    "alerted": false,
    "vpd_alert": {
-    "active": false,
-    "last": "2026-12-25T16:23+07:00"
+    "active": true,
+    "last": "2026-12-30T10:44+07:00"
    },
    "last_note": {
     "time": "2026-12-20T08:28+07:00",
@@ -181,5 +181,7 @@
    "soil": {}
   }
  },
- "sent_slots": []
+ "sent_slots": [
+  "2026-12-30-10"
+ ]
 }

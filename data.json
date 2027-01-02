@@ -1,6 +1,6 @@
 {
  "garden_name": "สวนทุเรียน",
- "updated_at": "2027-01-02T15:36+07:00",
+ "updated_at": "2027-01-02T22:46+07:00",
  "rain_threshold": 75,
  "sites": [
   {
@@ -9,27 +9,27 @@
    "latitude": 10.677157,
    "longitude": 99.052846,
    "error": null,
-   "temp": 30.7,
-   "humidity": 76.0,
+   "temp": 24.7,
+   "humidity": 99.0,
    "th_source": "outdoor",
    "rain_gauge": {
     "source": "rainfall",
-    "daily": 0.0,
+    "daily": 6.9,
     "rate": 0.0,
     "hour_mm": 0.0
    },
    "vpd_alert": false,
-   "rain": 33,
-   "rain_day": 33,
+   "rain": 1,
+   "rain_day": 32,
    "rain_models": {
-    "ecmwf_ifs025": 94,
+    "ecmwf_ifs025": 0,
     "gfs_seamless": 0,
-    "icon_seamless": 5
+    "icon_seamless": 3
    },
-   "hour_prob": 32,
-   "vpd": 1.06,
-   "vpd_level": "ค่อนข้างเหมาะสม",
-   "vpd_tone": "ok"
+   "hour_prob": 1,
+   "vpd": 0.03,
+   "vpd_level": "อากาศชื้นมาก",
+   "vpd_tone": "low"
   },
   {
    "id": "kamphaengphet",
@@ -37,15 +37,10 @@
    "latitude": 16.453848,
    "longitude": 99.400144,
    "error": null,
-   "temp": 31.3,
-   "humidity": 46.0,
+   "temp": 22.0,
+   "humidity": 79.0,
    "th_source": "indoor",
-   "rain_gauge": {
-    "source": "rainfall",
-    "daily": 0.0,
-    "rate": 0.0,
-    "hour_mm": 0.0
-   },
+   "rain_gauge": null,
    "vpd_alert": false,
    "rain": 0,
    "rain_day": 0,
@@ -55,9 +50,9 @@
     "icon_seamless": 0
    },
    "hour_prob": 0,
-   "vpd": 2.47,
-   "vpd_level": "สูงมาก",
-   "vpd_tone": "high"
+   "vpd": 0.56,
+   "vpd_level": "แรงดึงน้ำต่ำ",
+   "vpd_tone": "low"
   }
  ],
  "plots": [
@@ -104,30 +99,30 @@
  ],
  "state": {
   "chumphon": {
-   "hour": "2027-01-02T15",
-   "daily_start": 0.0,
-   "prob": 32,
+   "hour": "2027-01-02T22",
+   "daily_start": 6.9,
+   "prob": 1,
    "models": {
-    "ecmwf_ifs025": 94,
+    "ecmwf_ifs025": 0,
     "gfs_seamless": 0,
     "icon_seamless": 3
    },
-   "mm_fc": 0.1,
+   "mm_fc": 0.0,
    "alerted": false,
    "last_note": {
-    "time": "2026-12-27T14:51+07:00",
-    "kind": "miss",
-    "text": "แก่งกะอิ ชุมพร: โมเดลพลาด: บอกโอกาสฝนแค่ 0% (คาดฝน ~0.0 มม.)"
+    "time": "2027-01-02T22:46+07:00",
+    "kind": "match",
+    "text": "แก่งกะอิ ชุมพร: ตรงกับโมเดล: บอกโอกาสฝน 32% (คาดฝน ~0.1 มม.)"
    },
    "last_false_alarm": "2026-12-04T17:28+07:00",
    "vpd_alert": {
     "active": false,
     "last": null
    },
-   "last_daily": 0.0,
-   "last_time": "15:36",
+   "last_daily": 6.9,
+   "last_time": "22:46",
    "last_date": "2027-01-02",
-   "last_rain_day": 33,
+   "last_rain_day": 32,
    "yesterday": {
     "date": "2027-01-01",
     "mm": 0.0,
@@ -183,48 +178,47 @@
     "battery",
     "indoor",
     "pressure",
-    "rainfall",
     "soil_ch2",
     "soil_moisture_ec_ch1"
    ],
    "soil": {
     "soil_ch2": {
      "soilmoisture": {
-      "time": "1798879006",
+      "time": "1798904746",
       "unit": "%",
       "value": "0"
      },
      "ad": {
-      "time": "1798879006",
+      "time": "1798904746",
       "unit": "",
-      "value": "5"
+      "value": "12"
      }
     },
     "soil_moisture_ec_ch1": {
      "soilmoisture": {
-      "time": "1798879006",
+      "time": "1798904746",
       "unit": "%",
-      "value": "36"
+      "value": "35"
      },
      "ad": {
-      "time": "1798879006",
+      "time": "1798904746",
       "unit": "",
-      "value": "715"
+      "value": "700"
      },
      "temperature": {
-      "time": "1798879006",
+      "time": "1798904746",
       "unit": "℃",
-      "value": "28.5"
+      "value": "25.2"
      },
      "ec": {
-      "time": "1798879006",
+      "time": "1798904746",
       "unit": "μS/cm",
-      "value": "290"
+      "value": "270"
      },
      "ec_ad": {
-      "time": "1798879006",
+      "time": "1798904746",
       "unit": "",
-      "value": "529"
+      "value": "516"
      }
     }
    }
